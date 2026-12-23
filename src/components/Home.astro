@@ -23,7 +23,7 @@ const stars=[[8,23,11],[15,42,22],[25,23,11],[33,14,8],[38,76,11],[20,66,11],
  <div class="index-heading">
    <Icon name="diamond" size="7"/><h2>篇章目录</h2><span>INDEX</span><i></i><Icon name="diamond" size="7"/>
  </div>
- <div class="tiles">
+ <div class="tiles" style={"--count:"+contents.length}>
   {contents.map(p=><a href={p.url} class="tile">
     <span class="number">{p.number}</span>
     <Icon name={p.icon} size="48"/>

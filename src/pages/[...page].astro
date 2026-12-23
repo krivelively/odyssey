@@ -11,7 +11,7 @@ export function getStaticPaths(){
 const {index}=Astro.props;
 const current=pages[index];
 const searchItems=contents.flatMap(p=>[
- [p.title,p.label,p.url,''],
+ [p.title,p.label,p.url,p.manager==='quests'?'章节管理 任务流程图 任务编辑 任务列表 前置依赖':p.manager==='shops'?'商品 库存 价格':''],
  ...p.sections.flatMap(s=>[
    [s.title,p.title,p.url+'#'+s.id,s.columns.join(' ')],
    ...s.rows.map((row,i)=>[row[0],s.title,p.url+'#'+s.id+'-'+i,row.join(' ')])
@@ -26,7 +26,11 @@ const searchItems=contents.flatMap(p=>[
 <title>{index ? current.title+' · ':''}奥德赛 ODYSSEY · 整合包设定集</title>
 <link rel="stylesheet" href="./css/site.css" is:inline/>
 <link rel="stylesheet" href="./css/directory.css" is:inline/>
+<script is:inline defer blocking="render" src="./js/records.js"></script>
 <script is:inline defer blocking="render" src="./js/navigation.js"></script>
+{current.manager && <link rel="stylesheet" href="./css/manager.css" is:inline/>}
+{current.manager==='quests' && <script is:inline defer blocking="render" src="./js/graph.js"></script>}
+{current.manager && <script is:inline defer blocking="render" src="./js/manager.js"></script>}
 {index===0 && <script is:inline defer blocking="render" src="./js/opening.js"></script>}
 </head>
 <body data-page={current.slug}>

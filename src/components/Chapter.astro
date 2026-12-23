@@ -1,20 +1,22 @@
 ---
 import {contents} from '../pages-data';
+import Manager from './Manager.astro';
 import Icon from './Icon.astro';
 import {seal} from '../ornaments';
 const {page}=Astro.props;
 const {title,sections,icon,label,number,slug}=page;
 const tabs=sections.length>1;
 ---
-<article class:list={['chapter',slug]}>
+<article class:list={['chapter',slug,{managed:page.manager}]}>
  <div class="chapter-title">
   <div class="framed"><Icon name={icon} size="48"/></div>
   <div>
    <div class="latin">Chapter {number}<span class="space">　</span>/<span class="space">　</span>{label}</div>
    <h1>{title}</h1>
   </div>
-  <svg class="chapter-seal" viewBox="0 0 81 25" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d={seal}/></svg>
+  {!page.manager && <svg class="chapter-seal" viewBox="0 0 81 25" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d={seal}/></svg>}
  </div>
+ {page.manager && <Manager kind={page.manager}/>}
  {tabs && <div class="tabs" role="tablist" aria-label={title}>
     {sections.map((s,i)=>
       <button type="button" role="tab" id={'tab-'+s.id} aria-selected={i===0?'true':'false'} aria-controls={s.id} tabindex={i===0?0:-1}>

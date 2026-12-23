@@ -1,0 +1,127 @@
+---
+import Icon from './Icon.astro';
+const quest=Astro.props.kind==='quests';
+const group=quest?'章节':'商店';
+const item=quest?'任务':'商品';
+---
+<div class="desk" data-kind={Astro.props.kind}>
+ <div class="desk-tools">
+  <span id="saved" role="status">仅保存在此浏览器</span>
+  <button id="undo" disabled><Icon name="undo" size="16"/>撤销</button>
+  <button id="import">导入</button>
+  <button id="export">导出 JSON</button>
+  <input id="file" type="file" accept=".json,application/json" hidden/>
+ </div>
+ <p id="notice" role="alert" hidden></p>
+ <div class="workbench">
+  <aside class="ledger">
+   <h2><Icon name={quest?'book':'shop'} size="24"/>{quest?'任务章节':'商店目录'}</h2>
+   <div id="groups" aria-label={group+'列表'}></div>
+   <button id="addGroup" class="dashed"><Icon name="plus" size="14"/>新建{group}</button>
+   <div class="totals"><div id="total"></div><div id="summary"></div></div>
+  </aside>
+  <section class="workspace" aria-label={quest?'章节任务':'店内商品'}>
+   <div class="work-head">
+    <div class="group-title">
+     <h2 id="groupTitle"></h2>
+     <button id="editGroup" aria-label={'编辑'+group} title={'编辑或删除'+group}><Icon name="quill" size="24"/></button>
+    </div>
+    <button class="solid" id="newItem"><Icon name="plus" size="14"/>{quest?'新建任务':'添加商品'}</button>
+   </div>
+   {quest && <div class="switcher">
+     <button id="flow" aria-pressed="true"><Icon name="flow" size="16"/>流程图</button>
+     <button id="list" aria-pressed="false"><Icon name="list" size="16"/>任务列表</button>
+     <button id="layout">自动排布</button>
+   </div>}
+   {quest && <div id="graph">
+     <div id="viewport" tabindex="0" aria-label="任务流程图，拖动节点调整位置">
+      <div id="map">
+       <svg id="edges" aria-hidden="true">
+        <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z"/></marker></defs>
+        <g></g>
+       </svg>
+       <div id="nodes"></div>
+      </div>
+     </div>
+     <div class="graph-foot">
+      <span>拖动排布 · 选择节点编辑</span>
+      <button id="less" aria-label="缩小画布">−</button>
+      <button id="scale" title="还原至 100%">100%</button>
+      <button id="more" aria-label="放大画布">＋</button>
+     </div>
+   </div>}
+   <div id="inventory" hidden={quest}>
+    <div class="filters">
+      <label><Icon name="search" size="16"/><input id="filter" type="search" placeholder={quest?'查找编号或任务名':'查找商品名称或物品 ID'} aria-label={'搜索'+item}/></label>
+      <select id="filterState" aria-label="按状态筛选">
+       <option value="">全部状态</option>
+       {(quest?['草稿','待配奖励','已实装']:['在售','已下架','已售罄']).map(s=><option>{s}</option>)}
+      </select>
+    </div>
+    <div class="listing">
+     <div class="list-head">{(quest?['编号','任务名称','类型','状态']:['商品名称','售价','库存','状态']).map(h=><span>{h}</span>)}</div>
+     <div id="rows"></div>
+    </div>
+    <button id="clearFilter" hidden>清除筛选</button>
+   </div>
+   <div class="blank" id="blank">
+    <div class="frame-stars"><Icon name="star" size="11"/><Icon name={quest?'scroll':'shop'} size="48"/><Icon name="star" size="11"/></div>
+    <p>{quest?'本章还没有任务':'店内还没有商品'}</p>
+    <button id="firstItem" class="dashed">＋ {quest?'创建首个任务':'添加首件商品'}</button>
+   </div>
+  </section>
+  <aside class="inspector" id="inspector">
+    <div class="editor-head">
+     <h2><Icon name="quill" size="24"/><span id="editorTitle">{item}编辑</span></h2>
+     <button id="cancel" hidden>取消新建</button>
+    </div>
+    <form id="editor" autocomplete="off">
+     <label>{item}名称<input name="title" required maxlength="80" placeholder={'请输入'+item+'名称'}/></label>
+     {quest ? <>
+      <div class="pair">
+       <label>任务编号<input name="code" required maxlength="32"/></label>
+       <label>节点类型<select name="type"><option value="main">主线</option><option value="side">支线</option><option value="gate">阶段门禁</option></select></label>
+      </div>
+      <label>开发状态<select name="status"><option>草稿</option><option>待配奖励</option><option>已实装</option></select></label>
+      <fieldset><legend>前置任务</legend><div id="prereqs"></div></fieldset>
+      <label>达成目标<textarea name="objective" rows="2" placeholder="需要收集、抵达或击败什么？"></textarea></label>
+      <label>剧情与提示<textarea name="lore" rows="2" placeholder="任务背景与引导文案"></textarea></label>
+      <label>任务奖励<textarea name="reward" rows="2" placeholder="物品、经验或解锁内容"></textarea></label>
+     </> : <>
+      <label>物品 ID<input name="itemId" maxlength="160" placeholder="minecraft:iron_ingot"/></label>
+      <div class="pair">
+       <label>每组数量<input name="quantity" type="number" min="1" max="999999" required value="1"/></label>
+       <label>结算货币<input name="currency" maxlength="32" required value="金币"/></label>
+       <label>每组售价<input name="price" type="number" required min="0" max="999999999" step="0.01" placeholder="单组价格"/></label>
+       <label>每组回收价<input name="buyback" type="number" min="0" max="999999999" step="0.01" placeholder="不回收"/></label>
+       <label>库存（组）<input name="stock" type="number" min="0" max="999999999" placeholder="不限量"/></label>
+       <label>上架状态<select name="enabled"><option value="true">上架</option><option value="false">下架</option></select></label>
+      </div>
+      <label>购买条件<input name="condition" maxlength="200" placeholder="声望、任务或等级要求"/></label>
+      <label>商品说明<textarea name="notes" rows="2" placeholder="用途、交易说明或补货规则"></textarea></label>
+     </>}
+     <p id="invalid" role="alert" hidden></p>
+     <div class="save-row">
+      <button type="submit" class="solid" id="saveItem">{quest?'创建任务':'添加商品'}</button>
+      <button type="button" id="remove" hidden>删除{item}</button>
+     </div>
+     <div id="extra" hidden>
+      {quest && <button type="button" id="nextTask">＋ 后续任务</button>}
+      <button type="button" id="duplicate">复制{item}</button>
+     </div>
+    </form>
+  </aside>
+ </div>
+ <dialog id="nameDialog" aria-labelledby="nameTitle">
+  <form id="groupForm">
+   <h2 id="nameTitle"></h2>
+   <label>{group}名称<input name="groupName" required maxlength="48" autocomplete="off"/></label>
+   <div class="save-row">
+    <button type="button" id="removeGroup">删除{group}</button>
+    <button type="button" id="dismissGroup">取消</button>
+    <button type="submit" class="solid">保存</button>
+   </div>
+  </form>
+ </dialog>
+ {['shop','forge','staff','food','book'].map(icon=><template id={'pic-'+icon}><Icon name={icon} size="24"/></template>)}
+</div>

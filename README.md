@@ -2,7 +2,14 @@
 
 [访问设定集](https://krivelively.github.io/odyssey/) · [葬送的魔法](https://krivelively.github.io/odyssey/magic.html)
 
-使用 Astro 生成的 Minecraft 整合包设定集。世界设定、魔法、风景、模组、创意和任务六个篇章目前保留空表，支持搜索篇章、键盘切换、直接链接到分表。
+使用 Astro 生成的 Minecraft 整合包设定集。世界设定、魔法、风景、模组和创意五个篇章保留空表。任务与商店提供独立的本地编辑器。
+
+## 本地编辑
+
+- [任务管理](https://krivelively.github.io/odyssey/quest-manager.html) 支持按章节编辑任务、拖动节点、生成后续任务、检查前置关系和自动排布。可导入旧版整站 JSON，仅读取 questChapters 字段。
+- [商店管理](https://krivelively.github.io/odyssey/shop-manager.html) 按店名分开记录商品。售价与回收价按组结算，回收价留空表示不回收，库存留空表示不限量，库存为零表示售罄。
+- 点击章节或店名旁的羽笔可改名或删除。新记录需点击创建，已有记录的有效修改自动保存在当前浏览器中。撤销仅在当前页面会话有效。
+- 两个编辑器分开导出 JSON。导入会替换对应编辑器的全部记录，请先备份。更换设备、浏览器或从本地文件切换到公网时，可通过 JSON 迁移。数据不上传到 GitHub，不会自动应用到游戏服务器。
 
 ## 本地运行
 

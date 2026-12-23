@@ -55,6 +55,13 @@
     clearTimeout(pendingPage);
     if(open){
       drawer.scrollTop=0;
+      const shops=links.findIndex(a=>a.dataset.entry==='shop-manager');
+      if(shops>=0) {
+        try {
+          const names=OdysseyRecords.read('shops').map(s=>s.name);
+          previews[shops].querySelector('p').textContent=names.slice(0,3).map(n=>n.length>10?n.slice(0,10)+'…':n).join(' · ')+(names.length>3?' 等 '+names.length+' 家':'');
+        } catch { /* Retain the static preview if storage is unavailable. */ }
+      }
       preview(active);
 
     } else if(drawer.contains(document.activeElement)) menu.focus({preventScroll:true});
@@ -82,7 +89,8 @@
     const term=query.value.trim().toLowerCase();
     results.replaceChildren();
     const seen=new Set();
-    for(const [name,section,url,terms] of list){
+    const items=term ? [...list, ...OdysseyRecords.searchEntries()] : list;
+    for(const [name,section,url,terms] of items){
       if(!term && url.includes('#'))continue;
       if(term && ![name,section,terms].join(' ').toLowerCase().includes(term))continue;
       if(seen.has(url))continue;

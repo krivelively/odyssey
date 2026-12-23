@@ -35,11 +35,12 @@ const chapters = [
     sections:[table('ideas','灵感手记','quill',['标题','分类','构想','关联模组','进度'],'暂无灵感手记')]
   },
   {
-    slug:'quest-manager', title:'任务管理', label:'Quests', icon:'scroll',
-    sections:[
-      table('chapters','章节','book',['章节名称','解锁条件','主要目标','关联区域'],'暂无任务章节'),
-      table('tasks','任务列表','scroll',['任务名称','所属章节','前置任务','达成目标','奖励'],'暂无任务记录')
-    ]
+    slug:'quest-manager', title:'任务管理', label:'Quests', icon:'scroll', manager:'quests',
+    topics:['章节管理','任务流程图','任务列表'],sections:[]
+  },
+  {
+    slug:'shop-manager', title:'商店管理', label:'Shops', icon:'shop', manager:'shops',
+    topics:['锻造店','魔法店','食品店'],sections:[]
   }
 ];
 

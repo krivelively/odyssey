@@ -25,11 +25,15 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --no-audit --no-fund
+      - run: node --test tests/records.test.js
       - run: npm run build
       - name: Check the site entry points
         run: |
           test -s dist/index.html
           test -s dist/magic.html
+          test -s dist/quest-manager.html
+          test -s dist/shop-manager.html
+          test -s dist/js/manager.js
           test -s dist/js/navigation.js
           test -s dist/css/site.css
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

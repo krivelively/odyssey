@@ -10,7 +10,7 @@ const {index}=Astro.props;
 <div id="navDrawer" inert aria-hidden="true">
  <div class="sheet">
   <div class="contents">
-   <div class="contents-head"><a href="./index.html">返回首页</a><span class="latin">Index　/　06</span></div>
+   <div class="contents-head"><a href="./index.html">返回首页</a><span class="latin">Index　/　{String(contents.length).padStart(2,"0")}</span></div>
    <nav aria-label="总目录">
     {contents.map((p,i)=>
      <a href={p.url} aria-current={index===i+1?'page':undefined} data-entry={p.slug} style={'--i:'+i}>
@@ -23,7 +23,7 @@ const {index}=Astro.props;
     <div class="peek">
       <div class="frame-stars"><Icon name="star" size="11"/><Icon name={p.icon} size="72"/><Icon name="star" size="11"/></div>
       <h2>{p.title}</h2>
-      <p>{p.sections.map(s=>s.title).join('　·　')}</p>
+      <p>{(p.topics || p.sections.map(s=>s.title)).join('　·　')}</p>
     </div>)}
   </aside>
  </div>

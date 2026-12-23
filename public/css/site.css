@@ -68,7 +68,7 @@ a.pressing,button.pressing{opacity:.63;transition-duration:80ms}
 .index-heading{gap:14px;margin-bottom:20px}
 .index-heading h2{font:700 24px/1.4 var(--display);letter-spacing:.09em}
 .index-heading i{height:1px;background:var(--line);flex:1}
-.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.tiles{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:14px}
 .tile,.framed{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;background:black;clip-path:var(--step)}
 .tile:before,.framed:before{content:'';background:white;clip-path:var(--step);inset:1px;position:absolute;z-index:-1;transition:opacity .2s}
 .tile{min-height:clamp(166px,13vw,205px);padding:24px 8px 19px}
@@ -123,12 +123,15 @@ tr:target{outline:2px solid black;outline-offset:-2px}
  #nav{gap:16px}
  .tiles{gap:10px}
  .tile .number{left:13px}.tile .pixel:last-child{right:13px}
+ .tile h3{font-size:20px}
  .wordmark{width:580px}
 }
 @media(max-width:1199px){
  #nav{display:none}#find{margin-left:auto}
  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
  .tile{min-height:168px}
+ .tile:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row;gap:16px;min-height:100px}
+ .tile:last-child:nth-child(3n+1) h3{margin:0}
 }
 @media(max-width:950px){
  .wordmark{width:464px}.cover{min-height:358px}.sprig{width:22%}
@@ -151,6 +154,7 @@ tr:target{outline:2px solid black;outline-offset:-2px}
  .sprig{width:26%}.stars svg:nth-child(3),.stars svg:nth-child(5),.stars svg:nth-child(6),.stars svg:nth-child(9),.stars svg:nth-child(10),.stars svg:nth-child(11),.stars svg:nth-child(13){display:none}
  .chapters{padding-block:24px 28px}.index-heading{gap:12px;margin-bottom:15px}.index-heading h2{font-size:21px}
  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .tile:last-child:nth-child(3n+1){gap:12px;padding:15px 8px}
  .tile{min-height:152px;padding:24px 4px 12px}
  .tile .number{left:10px;top:11px}.tile .pixel:last-child{right:10px;top:11px}
  .tile h3{margin-top:9px;font-size:19px}
