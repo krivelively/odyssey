@@ -195,3 +195,92 @@ tr:target{outline:2px solid black;outline-offset:-2px}
  @keyframes reveal{from{opacity:.58}}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+/* Grimoire: long descriptions need a reading column, not equal-width cells. */
+.magic .register-head{padding:20px 24px}
+.magic .register-head>span{color:#656565;font-variant-numeric:tabular-nums}
+.magic .register table th,.magic .register table td{
+  text-align:left;vertical-align:top;padding:15px 12px;
+  border-color:rgb(0 0 0/.14);line-height:1.75;word-break:normal;overflow-wrap:break-word;
+}
+.magic .register table th:first-child{padding-left:24px}
+.magic .register table td:last-child,.magic .register table th:last-child{padding-right:24px}
+.magic .register thead th{font-size:13px;letter-spacing:.05em;color:#414141;padding-block:12px}
+.magic .register tbody th{font:700 16px/1.65 var(--display);letter-spacing:.025em}
+.magic .register tbody td{font-size:14px}
+.magic .register tbody tr:nth-child(even){background:rgb(0 0 0/.023)}
+.magic .register tbody tr:target{background:rgb(0 0 0/.075)}
+.magic .register tbody tr:hover{background:rgb(0 0 0/.04)}
+.magic #spells th:nth-child(1){width:14%}
+.magic #spells th:nth-child(2){width:11%}
+.magic #spells th:nth-child(3){width:18%}
+.magic #spells th:nth-child(4){width:12%}
+.magic #spells th:nth-child(5){width:10%}
+.magic #spells th:nth-child(6){width:35%}
+.magic #spells td:nth-child(2),.magic #spells td:nth-child(3){color:#545454}
+.magic #spells td:nth-child(4),.magic #spells td:nth-child(5){font-weight:500;font-variant-numeric:tabular-nums}
+.magic #mechanics th:nth-child(1){width:15%}
+.magic #mechanics th:nth-child(2){width:16%}
+.magic #mechanics th:nth-child(3){width:30%}
+.magic #mechanics th:nth-child(4){width:15%}
+.magic #mechanics th:nth-child(5){width:24%}
+.magic #growth th:nth-child(1){width:13%}
+.magic #growth th:nth-child(2){width:15%}
+.magic #growth th:nth-child(3){width:18%}
+.magic #growth th:nth-child(4){width:28%}
+.magic #growth th:nth-child(5){width:11%}
+.magic #growth th:nth-child(6){width:15%}
+@media (min-width:921px) and (max-width:1150px){
+  .magic .register table th,.magic .register table td{padding-inline:9px}
+  .magic .register table th:first-child{padding-left:16px}
+  .magic .register table td:last-child,.magic .register table th:last-child{padding-right:16px}
+}
+/* Compact, readable entries on tablets and phones; retain the original row IDs and tables. */
+@media (max-width:920px){
+  .magic .register-head{padding:17px 20px}
+  .magic .register .table-scroll{overflow:visible}
+  .magic .register table,.magic .register tbody{display:block;width:100%}
+  .magic .register table thead{display:none}
+  .magic .register tbody tr{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:12px 20px;padding:18px 20px;border-top:1px solid var(--line);
+  }
+  .magic .register tbody tr:nth-child(even){background:rgb(0 0 0/.021)}
+  .magic .register table tbody tr>*{
+    display:block;width:auto;min-width:0;padding:0;border:0;
+    text-align:left;font-size:14px;line-height:1.65;overflow-wrap:break-word;
+  }
+  .magic .register table tbody tr>*:before{
+    display:block;content:attr(data-label);font:500 12px/1.5 var(--body);
+    color:#666;letter-spacing:.04em;margin:0 0 3px;
+  }
+  .magic .register table tbody tr>th:first-child{
+    grid-column:1/-1;font:700 19px/1.4 var(--display);letter-spacing:.035em;
+    padding-bottom:2px;
+  }
+  .magic .register table tbody tr>th:first-child:before{display:none}
+  .magic #spells tbody tr>th:first-child{grid-column:1}
+  .magic #spells tbody tr>td:nth-child(2){
+    align-self:center;justify-self:end;font-size:12px;line-height:1.4;
+    padding:4px 8px;background:var(--wash);border:1px solid rgb(0 0 0/.13);
+  }
+  .magic #spells tbody tr>td:nth-child(2):before{display:none}
+  .magic #spells tbody tr>td:nth-child(3){grid-column:1/-1;color:var(--ink)}
+  .magic #spells tbody tr>td:nth-child(4),.magic #spells tbody tr>td:nth-child(5){
+    background:var(--wash);padding:9px 10px;line-height:1.5;
+  }
+  .magic #spells tbody tr>td:last-child,.magic #mechanics tbody tr>td:last-child,
+  .magic #mechanics tbody tr>td:nth-child(3),.magic #growth tbody tr>td:nth-child(4){
+    grid-column:1/-1;
+  }
+  .magic #spells tbody tr>td:last-child{border-top:1px solid rgb(0 0 0/.13);padding-top:11px}
+  .magic #mechanics tbody tr>td:nth-child(2),.magic #mechanics tbody tr>td:nth-child(4){grid-column:1/-1}
+  .magic #growth tbody tr>td:nth-child(4){background:var(--wash);padding:10px 12px}
+}
+@media (max-width:480px){
+  .magic .register-head{padding:14px 15px}
+  .magic .register-head h2{font-size:19px}
+  .magic .register-head>span{font-size:13px}
+  .magic .register tbody tr{padding:16px 15px;gap:10px 10px}
+  .magic .register table tbody tr>th:first-child{font-size:18px}
+  body[data-page="magic"] footer{flex-wrap:wrap}
+}
