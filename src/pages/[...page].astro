@@ -23,6 +23,7 @@ const searchItems=contents.flatMap(p=>[
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+{current.slug==='magic' && <meta name="description" content="葬送的魔法 Asterweave 1.0.0 · Minecraft 1.21.1 NeoForge：29 项可研习魔法，涵盖法杖战斗、女神祈祷、民间生活及远行探索。查阅耗魔、冷却、习得条件和合成材料。"/>}
 <title>{index ? current.title+' · ':''}奥德赛 ODYSSEY · 整合包设定集</title>
 <link rel="stylesheet" href="./css/site.css" is:inline/>
 <link rel="stylesheet" href="./css/directory.css" is:inline/>
@@ -43,7 +44,7 @@ const searchItems=contents.flatMap(p=>[
 </header>
 <main>{index===0?<Home/>:<Chapter page={current}/>}</main>
 <footer>
- <span>ODYSSEY　/　Minecraft 1.20.1</span>
+ <span>ODYSSEY　/　Minecraft {current.slug==='magic'?'1.21.1 · Asterweave 1.0.0':'1.20.1'}</span>
  <div class="foot-ornament"><span></span><Icon name="star" size="11"/><span></span></div>
  {index===0?<button id="replayIntro">重播开场</button>:<a href="./index.html">返回首页</a>}
 </footer>
