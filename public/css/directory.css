@@ -1,0 +1,54 @@
+#menu{white-space:nowrap;padding:0 18px}
+#menu i{width:16px;height:16px;position:relative}
+#menu i:before,#menu i:after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;background:currentColor;transform:translateY(-3px);transition:transform .25s var(--ease)}
+#menu i:after{transform:translateY(3px)}
+#menu[aria-expanded=true] i:before{transform:rotate(45deg)}
+#menu[aria-expanded=true] i:after{transform:rotate(-45deg)}
+#shade{position:fixed;inset:var(--bar) 0 0;background:rgb(0 0 0/.38);opacity:0;pointer-events:none;transition:opacity .3s ease}
+#menu[aria-expanded=true]~#shade{opacity:1;pointer-events:auto}
+html:has(#menu[aria-expanded=true],dialog[open]){overflow:hidden}
+#navDrawer{
+ position:absolute;top:100%;left:0;width:100%;max-height:calc(100dvh - var(--bar) - 12px);
+ overflow:auto;overscroll-behavior:contain;visibility:hidden;clip-path:inset(0 0 100%);
+ transition:clip-path .34s cubic-bezier(.55,.04,.42,1),visibility 0s .34s;
+}
+#menu[aria-expanded=true]~#navDrawer{
+ visibility:visible;clip-path:inset(0);
+ transition:clip-path .46s cubic-bezier(.4,0,.18,1),visibility 0s
+}
+.sheet{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;padding:clamp(22px,3vw,48px);color:white;background:black;clip-path:var(--step)}
+.contents-head,.contents nav a{display:flex;align-items:center}
+.contents-head{justify-content:space-between;padding:0 1em 18px}
+.contents-head a:hover{text-decoration:underline}
+.contents nav{display:grid;gap:4px}
+.contents nav a{padding:0 20px;height:clamp(54px,min(5.2vw,9vh),86px);gap:22px;clip-path:var(--step);opacity:0;
+ transition:opacity .14s,background-color .2s,color .2s}
+#navDrawer[aria-hidden=false] nav a{opacity:1;transition-delay:calc(80ms + var(--i)*30ms),0s,0s}
+#navDrawer[aria-hidden=false] nav a.pressing{opacity:.72;transition-delay:0s}
+.contents nav strong{font:700 clamp(22px,1.9vw,32px)/1.4 var(--display)}
+.contents nav small{font:18px var(--roman)}
+.contents nav svg{margin-left:auto;transition:translate .2s steps(3)}
+.contents nav .highlight{background:white;color:black}
+.contents nav .highlight svg{translate:3px 0}
+.contents nav a:focus-visible{outline-offset:-6px}
+.sheet aside{position:relative;border:1px solid rgb(255 255 255/.55);margin:6px}
+.sheet aside:before{content:'';position:absolute;inset:5px;border:1px solid rgb(255 255 255/.35)}
+.peek{position:absolute;inset:0;display:grid;text-align:center;place-content:center;padding:20px;opacity:0;transition:opacity .18s}
+.peek.highlight{opacity:1;transition-delay:.07s}
+.peek h2{font:700 36px/1.4 var(--display);letter-spacing:.1em;margin:24px 0 16px}
+.peek p{font-size:16px}
+dialog{width:min(92vw,630px);max-height:85dvh;border:0;background:black;color:black;padding:2px;clip-path:var(--step)}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+.lookup{background:white;gap:18px;padding:12px 22px;border-bottom:1px solid var(--line)}
+.lookup input{min-width:0;flex:1;outline:0;font-size:17px;height:48px}
+.lookup button{height:44px;width:36px;display:grid;place-items:center}
+#results{max-height:56dvh;overflow:auto;background:white}
+#results a,#results p{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--line)}
+#results a:hover,#results a:focus{background:var(--wash);outline-offset:-4px}
+#results span{font-size:15px;opacity:.8}
+@media(max-width:900px){
+ .sheet{grid-template-columns:1fr;padding:20px 14px}.sheet aside{display:none}
+ .contents nav a{height:clamp(54px,9dvh,76px);padding:0 14px;gap:16px}
+}
+@media(max-width:720px){#menu{padding:0 14px;gap:9px;font-size:15px}}
+@media(max-width:460px){.contents nav .latin{display:none}.contents nav strong{font-size:20px}}

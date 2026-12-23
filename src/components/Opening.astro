@@ -1,0 +1,23 @@
+---
+import {icons} from '../pixels';
+import styles from './opening.css?raw';
+---
+<style is:inline set:html={styles}></style>
+<template id="badge">
+  <svg xmlns="http://www.w3.org/2000/svg" width="200" height="128" viewBox="0 0 100 64" fill="white" shape-rendering="crispEdges">
+   <path d="M10 5H90V7H95V12H98V52H95V57H90V59H10V57H5V52H2V12H5V7H10Z"/>
+   <path d="M11 7H89V9H93V13H96V51H93V55H89V57H11V55H7V51H4V13H7V9H11Z" fill="black"/>
+   <path d={icons.globe.path} transform="translate(26 8) scale(2)"/>
+   <path d={icons.star.path} transform="translate(10 26)"/>
+   <path d={icons.star.path} transform="translate(79 26)"/>
+  </svg>
+</template>
+<div class="site-preloader" hidden aria-hidden="true">
+  <div class="arc-cut"></div><div class="arc-cut"></div>
+  <div class="arc-cut"></div><div class="arc-cut"></div>
+  <div class="arc-cut preloader-sheet">
+    <div class="preloader-mark"></div>
+    <div class="signature">ODYSSEY</div>
+  </div>
+  <button id="skipIntro">跳过　↗</button>
+</div>

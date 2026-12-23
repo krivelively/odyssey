@@ -1,0 +1,51 @@
+---
+import Opening from "../components/Opening.astro";
+import Directory from "../components/Directory.astro";
+import Icon from '../components/Icon.astro';
+import Home from '../components/Home.astro';
+import Chapter from '../components/Chapter.astro';
+import {pages,contents} from '../pages-data';
+export function getStaticPaths(){
+ return pages.map((entry,index)=>({params:{page:entry.slug||undefined},props:{index}}))
+}
+const {index}=Astro.props;
+const current=pages[index];
+const searchItems=contents.flatMap(p=>[
+ [p.title,p.label,p.url,''],
+ ...p.sections.flatMap(s=>[
+   [s.title,p.title,p.url+'#'+s.id,s.columns.join(' ')],
+   ...s.rows.map((row,i)=>[row[0],s.title,p.url+'#'+s.id+'-'+i,row.join(' ')])
+ ])
+]);
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{index ? current.title+' · ':''}奥德赛 ODYSSEY · 整合包设定集</title>
+<link rel="stylesheet" href="./css/site.css" is:inline/>
+<link rel="stylesheet" href="./css/directory.css" is:inline/>
+<script is:inline defer blocking="render" src="./js/navigation.js"></script>
+{index===0 && <script is:inline defer blocking="render" src="./js/opening.js"></script>}
+</head>
+<body data-page={current.slug}>
+{index===0 && <Opening/>}
+<header class="mast">
+ <a class="brand" href="./index.html" aria-label="奥德赛首页"><Icon name="book" size="48"/><span>奥德赛</span></a>
+ <nav id="nav" aria-label="快捷导航">{pages.map((p,i)=><a aria-current={index===i?'page':undefined} href={p.url}>{p.title}</a>)}</nav>
+ <button id="find" aria-label="全站搜索" aria-haspopup="dialog"><Icon name="search" size="16"/><span>搜索</span><kbd>Ctrl K</kbd></button>
+ <Directory index={index}/>
+</header>
+<main>{index===0?<Home/>:<Chapter page={current}/>}</main>
+<footer>
+ <span>ODYSSEY　/　Minecraft 1.20.1</span>
+ <div class="foot-ornament"><span></span><Icon name="star" size="11"/><span></span></div>
+ {index===0?<button id="replayIntro">重播开场</button>:<a href="./index.html">返回首页</a>}
+</footer>
+<dialog id="finder" aria-label="全站搜索">
+ <div class="lookup"><Icon name="search" size="16"/><input id="query" type="search" placeholder="搜索篇章或条目" aria-label="搜索篇章或条目" autocomplete="off"/><button id="dismiss" aria-label="关闭"><Icon name="close" size="12"/></button></div>
+ <div id="results" data-search={JSON.stringify(searchItems)}></div>
+</dialog>
+<noscript>可通过首页的篇章目录翻阅各页。启用 JavaScript 后可切换分类和搜索。</noscript>
+</body></html>

@@ -1,0 +1,18 @@
+node_modules/
+.astro/
+dist/
+*.log
+.env
+.env.*
+*.local
+*.local.md
+*.zip
+
+# Local handoff material and offline launcher
+/legacy/
+/artwork/
+/index.html
+/MOTION_REVIEW.md
+/preview.jpg
+/directory-preview.jpg
+/magic-preview.png

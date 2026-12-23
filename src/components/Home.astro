@@ -1,0 +1,35 @@
+---
+import {contents} from '../pages-data';
+import {borderSprig,seal} from '../ornaments';
+import Icon from './Icon.astro';
+import Wordmark from './Wordmark.astro';
+const stars=[[8,23,11],[15,42,22],[25,23,11],[33,14,8],[38,76,11],[20,66,11],
+  [73,12,8],[81,26,22],[90,40,11],[75,64,11],[66,80,9],[92,15,8],[4,48,8]];
+---
+<section class="cover">
+ <div class="decoration" aria-hidden="true">
+  {[0,1].map(i=><svg viewBox="0 0 116 74" fill="currentColor" shape-rendering="crispEdges" class:list={['sprig',{flip:i}]}>
+   <path d={borderSprig}/>
+  </svg>)}
+  <div class="stars">{stars.map(([x,y,n])=><Icon name="star" size={n} style={'left:'+x+'%;top:'+y+'%'}/>)}</div>
+  <i class="corner"></i><i class="corner flip"></i>
+ </div>
+ <svg class="crest" viewBox="0 0 81 25" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d={seal}/></svg>
+ <h1 aria-label="ODYSSEY 奥德赛"><Wordmark/></h1>
+ <p class="subtitle"><i></i><span>奥德赛</span><Icon name="diamond" size="7"/>整合包设定集<i></i></p>
+ <a href="./magic.html" class="solid lead"><Icon name="staff"/>葬送的魔法<Icon name="arrow" size="16"/></a>
+</section>
+<section class="chapters" aria-label="篇章目录">
+ <div class="index-heading">
+   <Icon name="diamond" size="7"/><h2>篇章目录</h2><span>INDEX</span><i></i><Icon name="diamond" size="7"/>
+ </div>
+ <div class="tiles">
+  {contents.map(p=><a href={p.url} class="tile">
+    <span class="number">{p.number}</span>
+    <Icon name={p.icon} size="48"/>
+    <h3>{p.title}</h3>
+    <span class="latin">{p.label}</span>
+    <Icon name="arrow" size="16"/>
+  </a>)}
+ </div>
+</section>

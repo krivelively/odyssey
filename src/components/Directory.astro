@@ -1,0 +1,30 @@
+---
+import {contents} from '../pages-data';
+import Icon from './Icon.astro';
+const {index}=Astro.props;
+---
+<button id="menu" class="solid" aria-controls="navDrawer" aria-expanded="false">
+ <span>总目录</span><i aria-hidden="true"></i>
+</button>
+<div id="shade" aria-hidden="true"></div>
+<div id="navDrawer" inert aria-hidden="true">
+ <div class="sheet">
+  <div class="contents">
+   <div class="contents-head"><a href="./index.html">返回首页</a><span class="latin">Index　/　06</span></div>
+   <nav aria-label="总目录">
+    {contents.map((p,i)=>
+     <a href={p.url} aria-current={index===i+1?'page':undefined} data-entry={p.slug} style={'--i:'+i}>
+      <small>{p.number}</small><strong>{p.title}</strong><span class="latin">{p.label}</span><Icon name="arrow" size="16"/>
+     </a>)}
+   </nav>
+  </div>
+  <aside aria-hidden="true">
+   {contents.map(p=>
+    <div class="peek">
+      <div class="frame-stars"><Icon name="star" size="11"/><Icon name={p.icon} size="72"/><Icon name="star" size="11"/></div>
+      <h2>{p.title}</h2>
+      <p>{p.sections.map(s=>s.title).join('　·　')}</p>
+    </div>)}
+  </aside>
+ </div>
+</div>

@@ -1,0 +1,9 @@
+---
+import { icons } from '../pixels.js';
+const {name,size=24,...options}=Astro.props;
+const art=icons[name];
+if(!art) throw new Error('Missing pixel icon '+name);
+---
+<svg aria-hidden="true" width={size} height={size} viewBox={art.box} class="pixel" fill="currentColor" shape-rendering="crispEdges" {...options}>
+  <path d={art.path}/>
+</svg>

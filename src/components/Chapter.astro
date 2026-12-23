@@ -1,0 +1,48 @@
+---
+import {contents} from '../pages-data';
+import Icon from './Icon.astro';
+import {seal} from '../ornaments';
+const {page}=Astro.props;
+const {title,sections,icon,label,number,slug}=page;
+const tabs=sections.length>1;
+---
+<article class:list={['chapter',slug]}>
+ <div class="chapter-title">
+  <div class="framed"><Icon name={icon} size="48"/></div>
+  <div>
+   <div class="latin">Chapter {number}<span class="space">　</span>/<span class="space">　</span>{label}</div>
+   <h1>{title}</h1>
+  </div>
+  <svg class="chapter-seal" viewBox="0 0 81 25" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d={seal}/></svg>
+ </div>
+ {tabs && <div class="tabs" role="tablist" aria-label={title}>
+    {sections.map((s,i)=>
+      <button type="button" role="tab" id={'tab-'+s.id} aria-selected={i===0?'true':'false'} aria-controls={s.id} tabindex={i===0?0:-1}>
+       <Icon name={s.icon} size="24"/>{s.title}
+      </button>)}
+ </div>}
+ {sections.map((s,i)=>
+   <section id={s.id} class="register" hidden={i>0} role={tabs?'tabpanel':'region'} aria-label={s.title} tabindex="0">
+    <div class="register-head">
+     <h2><Icon name="diamond" size="7"/>{s.title}</h2>
+     <span>共 {s.rows.length} 项</span>
+    </div>
+    <div class="table-scroll">
+     <table>
+      <caption class="sr">{title} · {s.title}</caption>
+      <thead><tr>{s.columns.map(c=><th scope="col">{c}</th>)}</tr></thead>
+      <tbody>
+       {s.rows.map((row,j)=><tr id={s.id+'-'+j}>{row.map((value,k)=>k===0?<th scope="row" data-label={s.columns[k]}>{value}</th>:<td data-label={s.columns[k]}>{value}</td>)}</tr>)}
+      </tbody>
+     </table>
+    </div>
+    {s.rows.length===0 && <div class="empty">
+     <div class="frame-stars"><Icon name="star" size="11"/><Icon name={s.icon} size="48"/><Icon name="star" size="11"/></div>
+     <p>{s.empty}</p>
+    </div>}
+   </section>)}
+ <div class="turn">
+  <a href={contents[Number(number)-2]?.url||'./index.html'}><Icon name="arrow" size="16"/>{contents[Number(number)-2]?.title||'返回首页'}</a>
+  <a href={contents[Number(number)]?.url||'./index.html'}>{contents[Number(number)]?.title||'返回首页'}<Icon name="arrow" size="16"/></a>
+ </div>
+</article>
