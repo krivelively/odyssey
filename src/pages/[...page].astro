@@ -6,12 +6,12 @@ import Home from '../components/Home.astro';
 import Chapter from '../components/Chapter.astro';
 import {pages,contents} from '../pages-data';
 export function getStaticPaths(){
- return pages.map((entry,index)=>({params:{page:entry.slug||undefined},props:{index}}))
+ return pages.flatMap((entry,index)=>entry.standalone?[]:[{params:{page:entry.slug||undefined},props:{index}}])
 }
 const {index}=Astro.props;
 const current=pages[index];
 const searchItems=contents.flatMap(p=>[
- [p.title,p.label,p.url,p.manager==='quests'?'章节管理 任务流程图 任务编辑 任务列表 前置依赖':p.manager==='shops'?'商品 库存 价格':''],
+ [p.title,p.label,p.url,p.manager==='quests'?'章节管理 任务流程图 任务编辑 任务列表 前置依赖':p.manager==='shops'?'商品 库存 价格':p.topics?.join(' ')||''],
  ...p.sections.flatMap(s=>[
    [s.title,p.title,p.url+'#'+s.id,s.columns.join(' ')],
    ...s.rows.map((row,i)=>[row[0],s.title,p.url+'#'+s.id+'-'+i,row.join(' ')])
