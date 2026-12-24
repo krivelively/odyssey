@@ -68,6 +68,10 @@ const chapters = [
     ]
   },
   {
+    slug:'villager-races', title:'村民种族', label:'Races', icon:'globe', standalone:true,
+    topics:['方境众生 V37','37 套四面正交设定图','角色设计与建模对比'],sections:[]
+  },
+  {
     slug:'landscapes', title:'风景图鉴', label:'Atlas', icon:'peak',
     sections:[
       table('biomes','群系','peak',['群系名称','所在维度','地形特征','特有资源'],'尚未收录群系'),
