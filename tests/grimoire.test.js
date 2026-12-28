@@ -32,3 +32,12 @@ test('Salvo includes basic attacks, both Starfall charges and all three volleys'
   assert.deepEqual(clips.map(v=>v.angle),['五连普攻','星落短蓄','星落满蓄','三束连射','六束连射','九束连射']);
   assert.ok(clips.every(v=>v.tip.includes('MP')));
 });
+
+test('School shortcuts lead to basic attacks, short and full holds', () => {
+  const html=readFileSync(root+'index.html','utf8');
+  for(const id of ['salvo','rime','vollzanbel','thunder','undertide']){
+    assert.ok(html.includes('#'+id+'/basic'));
+    const {videos}=spells.find(s=>s.id===id);
+    for(const kind of ['basic','short','full'])assert.ok(videos.some(v=>v.key.includes(kind)),id+' '+kind);
+  }
+});

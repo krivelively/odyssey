@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>魔法图鉴 · 葬送的魔法 Asterweave</title>
-  <meta name="description" content="翻阅葬送的魔法 V49 的魔法图鉴，查看 43 种魔法的实机录像、施放方法与魔力消耗。">
+  <meta name="description" content="翻阅葬送的魔法 V50 的魔法图鉴，查看 43 种魔法的实机录像、施放方法与魔力消耗。">
   <link rel="icon" type="image/svg+xml" href="assets/book.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=50">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('aw.theme')||'day'}catch{}</script>
-  <script src="library.js?v=49" defer></script>
-  <script src="atlas.js?v=49" defer></script>
+  <script src="library.js?v=50" defer></script>
+  <script src="atlas.js?v=50" defer></script>
 </head>
 <body>
 <header>
@@ -33,12 +33,23 @@
    <div class="lede">
     <div class="eyebrow"><i class="star"></i><span id="english">SPELL COMPENDIUM</span><span class="rule"></span></div>
     <h1 id="heading">魔法图鉴</h1>
-    <p id="summary">收录 <strong>43</strong> 种魔法 <span class="diamond"></span> V49 · 720p 实机演示</p>
+    <p id="summary">收录 <strong>43</strong> 种魔法 <span class="diamond"></span> V50 · 720p 实机演示</p>
     <button id="random" class="green"><span id="dice"></span>随机翻阅</button>
    </div>
   </div>
  </section>
  <div class="wrap" id="catalog">
+   <section class="school-demos" aria-labelledby="school-title">
+    <h2 id="school-title">普攻与蓄力</h2>
+    <div class="school-links">
+     <a href="#salvo/basic">弑魔</a><a href="#vollzanbel/basic">火系</a><a href="#thunder/basic">雷系</a>
+     <a href="#rime/basic">冰系</a><a href="#undertide/basic">水系</a>
+    </div>
+    <details><summary>怎么切换系别？</summary>
+     <p>战斗模式下持杖，长按「魔法记忆」键（默认 <kbd>&#96;</kbd>），按 Tab 进入系别页，指向图标后松开记忆键。普攻与蓄力一起切换，V 键法术独立保留。</p>
+     <p>研习对应系别的魔法后即可选择。选「跟随装备」恢复原来的普攻与法杖蓄力。法术页用 A / D 翻页，E 整理，滚轮或数字键选中，右键取消。</p>
+    </details>
+   </section>
    <div class="tools">
     <div class="schools" id="schools" role="group" aria-label="魔法分类"></div>
     <div class="sorting">
@@ -58,7 +69,7 @@
    </div>
  </div>
 </main>
-<footer class="wrap"><div><i class="star"></i>ASTERWEAVE <span>·</span> 葬送的魔法　V49</div><span>Minecraft 1.21.1　/　NeoForge</span><button id="toTop">回到顶部<i data-icon="up"></i></button></footer>
+<footer class="wrap"><div><i class="star"></i>ASTERWEAVE <span>·</span> 葬送的魔法　V50</div><span>Minecraft 1.21.1　/　NeoForge</span><button id="toTop">回到顶部<i data-icon="up"></i></button></footer>
 <dialog aria-labelledby="spellName" id="detail">
  <div class="modalInner">
   <div class="dialogHead">

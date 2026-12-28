@@ -261,11 +261,11 @@ window.SPELLS = [
     "id": "vollzanbel",
     "name": "地狱业火",
     "summary": "杖尖喷出持续两秒的扇形火海。火舌沿两侧翻卷，再按一次施法键，余焰化作贴地飞出的半月火波。",
-    "usage": "装备地狱业火、赤焰种或焰脊时，常态普攻连发三段火弹。装备地狱业火并按住 V 蓄满 1.2 秒可喷出火海。",
+    "usage": "选择火系后，普攻连发三段火弹。装备地狱业火并按住 V 蓄满 1.2 秒可喷出火海。",
     "cost": "40 MP",
     "equipment": "法杖",
     "note": "三段火弹依次消耗 4、5、6 MP。喷火后有 9 秒缠火时间，普攻第四击或再按 V 都能挥出火波。",
-    "keywords": "火系 喷火 火焰 业火 火波 火法 火系平A 普攻 火弹 连击 三连",
+    "keywords": "火系 喷火 火焰 业火 火波 火法 火系平A 普攻 火弹 连击 三连 平A 普攻 蓄力 短蓄 满蓄 连段 火系 葬送者普攻 潮汐杖普攻 火弹短蓄 爆燃满蓄 缠火四连",
     "group": "战斗魔法",
     "trait": "扇形喷射",
     "icon": "codex_vollzanbel",
@@ -279,18 +279,44 @@ window.SPELLS = [
         "fps": 60
       },
       {
-        "key": "ember-v48",
+        "key": "firebasic-v50",
         "angle": "葬送者普攻",
-        "seconds": 3.46,
-        "audio": true,
-        "fps": 60
+        "tip": "火系三连。三次命中依次消耗 4、5、6 MP。",
+        "seconds": 3.85,
+        "fps": 60,
+        "audio": true
       },
       {
-        "key": "seaember-v48",
+        "key": "firetide-v50",
         "angle": "潮汐杖普攻",
-        "seconds": 3.46,
-        "audio": true,
-        "fps": 60
+        "tip": "同一火系连段也能在潮汐杖上使用，V 键技能独立装备。",
+        "seconds": 3.9,
+        "fps": 60,
+        "audio": true
+      },
+      {
+        "key": "fireshort-v50",
+        "angle": "火弹短蓄",
+        "tip": "按住武器固有技能键至少 0.15 秒，在满蓄前松开。火弹命中点燃目标，消耗 12 MP。",
+        "seconds": 2.75,
+        "fps": 60,
+        "audio": true
+      },
+      {
+        "key": "firefull-v50",
+        "angle": "爆燃满蓄",
+        "tip": "蓄满 1.2 秒松开，火弹引燃主目标，爆燃波及周围敌人。消耗 24 MP。",
+        "seconds": 3.7,
+        "fps": 60,
+        "audio": true
+      },
+      {
+        "key": "firemelee-v50",
+        "angle": "缠火四连",
+        "tip": "地狱业火喷射后接普攻，第四击打出半月火波。",
+        "seconds": 5.65,
+        "fps": 60,
+        "audio": true
       }
     ]
   },
@@ -302,7 +328,7 @@ window.SPELLS = [
     "cost": "34 MP",
     "equipment": "法杖",
     "note": "缠冰持续 9 秒，普攻改为低扫、回挑和踏击。",
-    "keywords": "寒冰 冰系 冰花 霜花 冻结 碎冰 缠冰",
+    "keywords": "寒冰 冰系 冰花 霜花 冻结 碎冰 缠冰 平A 普攻 蓄力 短蓄 满蓄 连段 冰系 冰矛三连 冰矛短蓄 霜爆满蓄 缠冰三连",
     "group": "战斗魔法",
     "trait": "冻结碎冰",
     "icon": "codex_rime",
@@ -310,10 +336,42 @@ window.SPELLS = [
     "videos": [
       {
         "key": "rime-ittr",
-        "angle": "实机演示",
+        "angle": "霜葬花",
         "seconds": 5.31,
         "audio": true,
         "fps": 60
+      },
+      {
+        "key": "icebasic-v50",
+        "angle": "冰矛三连",
+        "tip": "冰刺、双冰刺、重冰矛依次消耗 3、4、5 MP。",
+        "seconds": 3.8,
+        "fps": 60,
+        "audio": true
+      },
+      {
+        "key": "iceshort-v50",
+        "angle": "冰矛短蓄",
+        "tip": "按住武器固有技能键至少 0.15 秒，在满蓄前松开。冰矛命中减速，消耗 12 MP。",
+        "seconds": 2.8,
+        "fps": 60,
+        "audio": true
+      },
+      {
+        "key": "icefull-v50",
+        "angle": "霜爆满蓄",
+        "tip": "蓄满 1.2 秒松开。冰矛对主目标施加强减速，霜爆波及附近敌人。消耗 24 MP。",
+        "seconds": 3.65,
+        "fps": 60,
+        "audio": true
+      },
+      {
+        "key": "icemelee-v50",
+        "angle": "缠冰三连",
+        "tip": "霜葬花绽放后再按 V 碎冰，接低扫、回挑和踏击。",
+        "seconds": 5.9,
+        "fps": 60,
+        "audio": true
       }
     ]
   },
@@ -324,8 +382,8 @@ window.SPELLS = [
     "usage": "持杖装备毁灭之雷，在地面按住 V 蓄力 3 秒，头顶留出 2 格。",
     "cost": "40 MP",
     "equipment": "法杖",
-    "note": "平时普攻为三段远程雷击，落地后的 9 秒内改为缠雷近战。",
-    "keywords": "雷系 雷电 雷暴 落雷 闪电 缠雷",
+    "note": "雷系普攻为三段远程雷击。毁灭之雷落地后的 9 秒内改为缠雷近战。",
+    "keywords": "雷系 雷电 雷暴 落雷 闪电 缠雷 平A 普攻 蓄力 短蓄 满蓄 连段 雷系 雷击三连 雷击短蓄 跳电满蓄 缠雷四连",
     "group": "战斗魔法",
     "trait": "范围雷击",
     "icon": "codex_thunder",
@@ -333,10 +391,42 @@ window.SPELLS = [
     "videos": [
       {
         "key": "thunder-ittr",
-        "angle": "实机演示",
+        "angle": "毁灭之雷",
         "seconds": 10.22,
         "audio": true,
         "fps": 60
+      },
+      {
+        "key": "boltbasic-v50",
+        "angle": "雷击三连",
+        "tip": "三段远程雷击依次消耗 4、5、6 MP。",
+        "seconds": 3.75,
+        "fps": 60,
+        "audio": true
+      },
+      {
+        "key": "boltshort-v50",
+        "angle": "雷击短蓄",
+        "tip": "按住武器固有技能键至少 0.15 秒，在满蓄前松开。雷击直击首个目标，消耗 12 MP。",
+        "seconds": 2.75,
+        "fps": 60,
+        "audio": true
+      },
+      {
+        "key": "boltfull-v50",
+        "angle": "跳电满蓄",
+        "tip": "蓄满 1.2 秒松开。电弧最多再跳两次，每跳寻找 4.5 格内的下一个敌人。消耗 24 MP。",
+        "seconds": 3.65,
+        "fps": 60,
+        "audio": true
+      },
+      {
+        "key": "boltmelee-v50",
+        "angle": "缠雷四连",
+        "tip": "毁灭之雷落地后接四段普攻，最后一击震开周围目标。",
+        "seconds": 5.85,
+        "fps": 60,
+        "audio": true
       }
     ]
   },
@@ -369,9 +459,9 @@ window.SPELLS = [
     "summary": "漩涡将敌人拖向落点，巨浪从后方卷起，向中心拍下。",
     "usage": "持潮汐法杖装备回澜，对准敌人或落点按 V。",
     "cost": "22 MP",
-    "equipment": "潮汐法杖",
+    "equipment": "双杖通用 · 回澜、瀑流和双瀑限潮汐杖",
     "note": "巨浪命中可获得两滴水，用来加快下一次水柱蓄力。",
-    "keywords": "水系 潮汐 回澜 聚怪 漩涡 巨浪",
+    "keywords": "水系 潮汐 回澜 聚怪 漩涡 巨浪 平A 普攻 蓄力 短蓄 满蓄 连段 水系 水击五连 水爆短蓄 水柱满蓄 瀑流接水柱 双瀑",
     "group": "战斗魔法",
     "trait": "聚怪冲击",
     "icon": "codex_undertide",
@@ -379,10 +469,50 @@ window.SPELLS = [
     "videos": [
       {
         "key": "undertide-ittr",
-        "angle": "实机演示",
+        "angle": "潮汐回澜",
         "seconds": 3.61,
         "audio": true,
         "fps": 60
+      },
+      {
+        "key": "waterbasic-v50",
+        "angle": "水击五连",
+        "tip": "水系五次普攻依次消耗 4、5、6、7、8 MP。演示中用葬送者施放。",
+        "seconds": 5.8,
+        "fps": 60,
+        "audio": true
+      },
+      {
+        "key": "watershort-v50",
+        "angle": "水爆短蓄",
+        "tip": "按住武器固有技能键至少 0.15 秒，在满蓄前松开。消耗 12 MP。",
+        "seconds": 2.75,
+        "fps": 60,
+        "audio": true
+      },
+      {
+        "key": "waterfull-v50",
+        "angle": "水柱满蓄",
+        "tip": "无水滴时蓄满 3.6 秒自动喷出水柱，持续 3 秒。消耗 30 MP。",
+        "seconds": 7.8,
+        "fps": 60,
+        "audio": true
+      },
+      {
+        "key": "waterquick-v50",
+        "angle": "瀑流接水柱",
+        "tip": "持潮汐杖按 Z 施放瀑流，命中后吸收三滴水，将蓄力缩短至 0.3 秒。两招共消耗 48 MP。",
+        "seconds": 6.8,
+        "fps": 60,
+        "audio": true
+      },
+      {
+        "key": "waterfalls-v50",
+        "angle": "双瀑",
+        "tip": "潮汐杖专用。按 X 召出双瀑，消耗 36 MP，冷却 18 秒。",
+        "seconds": 3.65,
+        "fps": 60,
+        "audio": true
       }
     ]
   },
@@ -459,9 +589,9 @@ window.SPELLS = [
     "id": "salvo",
     "name": "弑魔魔法",
     "summary": "星杖普攻可连发五击。按住固有技能键使出星落，或用 V 键升空，展开三座星盘轮流发射魔力束。",
-    "usage": "手持葬送者，用普攻键连续攻击。按住武器固有技能键，松开释放星落。研习并装备持续弑魔打击后，轻按或长按 V 连射。",
+    "usage": "选择弑魔系后，普攻可连发五击，按住武器固有技能键、松开释放星落。葬送者研习并装备持续弑魔打击后，轻按或长按 V 连射。",
     "cost": "普攻 4–8 MP · 星落 12 / 24 MP · 连射 20 MP",
-    "equipment": "葬送者",
+    "equipment": "双杖通用 · V 连射限葬送者",
     "note": "连射要站在地面起手，头顶至少留出 1.5 格。每三束以重击收尾，三档冷却均为 8 秒。",
     "keywords": "星杖 星落 平A 普攻 蓄力 短蓄 满蓄 连射 持续弑魔打击",
     "group": "战斗魔法",

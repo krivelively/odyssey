@@ -146,7 +146,7 @@ function render(){
  if(['low','high'].includes(sort.value))filtered.sort((a,b)=>(sort.value==='low'?1:-1)*(a.mp-b.mp));
  $('heading').textContent=shelf?'我的收藏':'魔法图鉴';
  $('english').textContent=shelf?'MY COLLECTION':'SPELL COMPENDIUM';
- $('summary').innerHTML=(shelf?'已收藏 ':'收录 ')+'<strong>'+src.length+'</strong> 种魔法 <span class="diamond"></span> V49 · 720p 实机演示';
+ $('summary').innerHTML=(shelf?'已收藏 ':'收录 ')+'<strong>'+src.length+'</strong> 种魔法 <span class="diamond"></span> V50 · 720p 实机演示';
  $('random').disabled=!filtered.length;
  gallery.replaceChildren(...filtered.map(card));
  $('result').hidden=!(group||hasQuery);
@@ -200,6 +200,8 @@ function loadVideo(i){
  if(audible&&navigator.userActivation?.isActive&&!video.dataset.quiet)video.muted=false;
  video.play().catch(()=>{if(audible&&video.error===null&&current?.videos[i]===v&&clip===i){video.muted=true;video.play().catch(()=>{})}});
  Array.from($('views').children).forEach((el,j)=>setActive(el,j===i));
+ const parentCost=['vollzanbel','rime','thunder','undertide'].includes(current.id);
+ $('expense').innerHTML=gem+(parentCost?'V 键 '+current.cost:current.cost);
  const caption=$('captureNote');
  caption.textContent='720p · '+v.fps+' fps · '+(audible?'':'无声');
  if(audible){
@@ -230,7 +232,7 @@ video.onratechange=()=>{
  if(op)$('speed').value=op.value;
 };
 const nearby=d=>scope[(scope.indexOf(current)+d+scope.length)%scope.length];
-function display(s){
+function display(s,initial=0){
  stop();
  current=s;
  $('spellName').textContent=s.name;
@@ -248,7 +250,10 @@ function display(s){
     const el=document.createElement('button');
     el.textContent=s.videos.length===1?'实机演示':v.angle;
     el.disabled=s.videos.length===1;
-    el.onclick=()=>loadVideo(i);
+    el.onclick=()=>{
+      history.replaceState(null,'','#'+s.id+'/'+v.key);
+      loadVideo(i);
+    };
     return el;
  }));
  $('pin').innerHTML=icon('bookmark');
@@ -258,7 +263,7 @@ function display(s){
  document.querySelector('.paging').hidden=scope.length<2;
  if(!dialog.open){dialog.showModal();document.body.classList.add('locked');$('close').focus({preventScroll:true})}
  dialog.scrollTop=0;
- loadVideo(s.id==='morgan'&&matchMedia('(prefers-reduced-motion: reduce)').matches?1:0);
+ loadVideo(s.id==='morgan'&&matchMedia('(prefers-reduced-motion: reduce)').matches?1:initial);
  document.title=s.name+' · 魔法图鉴';
 }
 function openSpell(s,btn){
@@ -289,10 +294,12 @@ function closeDialog(){
  document.title='魔法图鉴 · 葬送的魔法 Asterweave';
 }
 function route(){
- const s=spells.find(o=>'#'+o.id===location.hash);
+ const [id,part]=location.hash.slice(1).split('/');
+ const s=spells.find(o=>o.id===id);
  if(!s){closeDialog();return}
  scope=filtered.includes(s)?[...filtered]:[...spells];
- display(s);
+ const index=s.videos.findIndex(v=>v.key===part||(part==='basic'&&v.key.includes('basic')));
+ display(s,Math.max(0,index));
 }
 $('pin').onclick=()=>save(current);
 $('prev').onclick=()=>step(-1);

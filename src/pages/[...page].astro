@@ -24,7 +24,7 @@ const searchItems=contents.flatMap(p=>[
    ...s.rows.map((row,i)=>[row[0],s.title,p.url+'#'+s.id+'-'+i,row.join(' ')])
  ])
 ]);
-searchItems.push(['魔法图鉴','葬送的魔法','./grimoire/index.html','V49 魔法 720p 实机演示 平A 普攻 蓄力 星落 连射']);
+searchItems.push(['魔法图鉴','葬送的魔法','./grimoire/index.html','V50 魔法 720p 实机演示 平A 普攻 蓄力 星落 连射']);
 searchItems.push(...MODS.map(m=>[m.name,'模组清单 · '+m.category,'./mod-list.html#mod-'+encodeURIComponent(m.id),[m.id,m.category,m.sub,...m.files.flatMap(f=>[f[0],f[1],...f[4]])].join(' ')]));
 ---
 <!doctype html>
@@ -32,7 +32,7 @@ searchItems.push(...MODS.map(m=>[m.name,'模组清单 · '+m.category,'./mod-lis
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-{current.slug==='magic' && <meta name="description" content="葬送的魔法 Asterweave V49 · Minecraft 1.21.1 NeoForge，39 项可研习魔法与 4 项元素试演，涵盖法杖战斗、女神祈祷、民间生活及远行探索。查阅耗魔、冷却、习得条件和合成材料。"/>}
+{current.slug==='magic' && <meta name="description" content="葬送的魔法 Asterweave V50 · Minecraft 1.21.1 NeoForge，39 项可研习魔法与 4 项元素试演，涵盖法杖战斗、女神祈祷、民间生活及远行探索。查阅耗魔、冷却、习得条件和合成材料。"/>}
 <title>{index ? current.title+' · ':''}奥德赛 ODYSSEY · 整合包设定集</title>
 <link rel="stylesheet" href={current.slug==="magic" ? "./css/site.css?v=9c965bd" : "./css/site.css"} is:inline/>
 <link rel="stylesheet" href="./css/directory.css" is:inline/>
@@ -108,7 +108,7 @@ window.addEventListener('hashchange',jump);rerenderSub();draw();jump();
 </script>
 </>:<Chapter page={current}/>}</main>
 <footer>
- <span>ODYSSEY　/　Minecraft {current.slug==='magic'?'1.21.1 · Asterweave V49':'1.20.1'}</span>
+ <span>ODYSSEY　/　Minecraft {current.slug==='magic'?'1.21.1 · Asterweave V50':'1.20.1'}</span>
  <div class="foot-ornament"><span></span><Icon name="star" size="11"/><span></span></div>
  {index===0?<button id="replayIntro">重播开场</button>:<a href="./index.html">返回首页</a>}
 </footer>
