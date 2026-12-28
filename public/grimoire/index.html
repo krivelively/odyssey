@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>魔法图鉴 · 葬送的魔法 Asterweave</title>
+  <meta name="description" content="翻阅葬送的魔法 V49 的魔法图鉴，查看 43 种魔法的实机录像、施放方法与魔力消耗。">
+  <link rel="icon" type="image/svg+xml" href="assets/book.svg">
+  <link rel="stylesheet" href="style.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('aw.theme')||'day'}catch{}</script>
+  <script src="library.js?v=49" defer></script>
+  <script src="atlas.js?v=49" defer></script>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+   <a class="brand" href="../magic.html" aria-label="返回奥德赛的葬送的魔法章节">
+     <img width="44" height="42" src="assets/book.svg" alt=""><span>葬送的魔法<small>← 奥德赛官网</small></span>
+   </a>
+   <nav aria-label="翻阅范围">
+     <button id="all" aria-pressed="true"><i data-icon="book"></i><span>魔法图鉴</span></button>
+     <button id="shelf" aria-pressed="false"><i data-icon="bookmark"></i><span>我的收藏</span><b id="savedCount" hidden></b></button>
+   </nav>
+   <div class="utils">
+     <label class="finder"><i data-icon="search"></i><input id="query" type="search" autocomplete="off" placeholder="搜索魔法、效果或装备" aria-label="搜索魔法、效果或装备"><kbd>/</kbd></label>
+     <button id="theme" class="iconBtn" title="切换夜间模式" aria-label="切换夜间模式"></button>
+   </div>
+ </div>
+</header>
+<main>
+ <section class="vista" aria-labelledby="heading">
+  <div class="wrap">
+   <div class="lede">
+    <div class="eyebrow"><i class="star"></i><span id="english">SPELL COMPENDIUM</span><span class="rule"></span></div>
+    <h1 id="heading">魔法图鉴</h1>
+    <p id="summary">收录 <strong>43</strong> 种魔法 <span class="diamond"></span> V49 · 720p 实机演示</p>
+    <button id="random" class="green"><span id="dice"></span>随机翻阅</button>
+   </div>
+  </div>
+ </section>
+ <div class="wrap" id="catalog">
+   <div class="tools">
+    <div class="schools" id="schools" role="group" aria-label="魔法分类"></div>
+    <div class="sorting">
+     <label class="sort"><i data-icon="sort"></i><span id="sortName">图鉴顺序</span><i data-icon="down"></i>
+       <select id="sort" aria-label="排列方式"><option value="atlas">图鉴顺序</option><option value="low">魔力从低到高</option><option value="high">魔力从高到低</option><option value="name">名称拼音</option></select>
+     </label>
+     <div class="switch" role="group" aria-label="显示方式">
+      <button class="iconBtn" id="gridMode" title="网格视图" aria-label="网格视图" aria-pressed="true"><i data-icon="grid"></i></button>
+      <button class="iconBtn" id="listMode" title="列表视图" aria-label="列表视图" aria-pressed="false"><i data-icon="list"></i></button>
+     </div>
+    </div>
+   </div>
+   <div id="result" hidden><span id="resultText" aria-live="polite"></span><button id="reset">清除筛选<i data-icon="close"></i></button></div>
+   <div class="gallery" id="gallery"></div>
+   <div id="empty" hidden>
+    <img src="assets/book.svg" alt="" width="64" height="60"><h2></h2><p></p><button class="green" id="back">查看全部魔法</button>
+   </div>
+ </div>
+</main>
+<footer class="wrap"><div><i class="star"></i>ASTERWEAVE <span>·</span> 葬送的魔法　V49</div><span>Minecraft 1.21.1　/　NeoForge</span><button id="toTop">回到顶部<i data-icon="up"></i></button></footer>
+<dialog aria-labelledby="spellName" id="detail">
+ <div class="modalInner">
+  <div class="dialogHead">
+   <span id="position"></span>
+   <div class="modalButtons">
+    <button id="pin" class="iconBtn" title="收藏魔法" aria-label="收藏魔法"></button>
+    <button id="close" class="iconBtn" title="关闭 (Esc)" aria-label="关闭"><i data-icon="close"></i></button>
+   </div>
+  </div>
+  <div class="spread">
+   <div class="cinema">
+     <div class="film"><video id="movie" muted playsinline controls loop preload="none" aria-label="魔法实机演示"></video><p id="vidError" hidden>无法播放这段录像，请用 Chrome 或 Edge 打开图鉴。</p></div>
+     <div class="playback">
+      <div id="views" role="group" aria-label="实机片段"></div>
+      <label class="rate" title="播放速度"><i data-icon="speed"></i><span id="speedText">1×</span>
+       <select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+      </label>
+     </div>
+     <div class="captureNote" id="captureNote"></div>
+   </div>
+   <article>
+     <div class="spellTitle"><div id="seal"></div><h2 id="spellName"></h2></div>
+     <p id="intro"></p>
+     <dl><dt>消耗</dt><dd id="expense"></dd><dt>装备</dt><dd id="equipment"></dd></dl>
+     <h3><i data-icon="wand"></i>施放方式</h3><p id="usage"></p>
+     <h3><i data-icon="star"></i>魔法笔记</h3><p id="note"></p>
+   </article>
+  </div>
+  <div class="paging"><button id="prev"><i data-icon="left"></i><span></span></button><span class="glint"><i class="star"></i></span><button id="next"><span></span><i data-icon="right"></i></button></div>
+ </div>
+</dialog>
+<noscript>请开启 JavaScript 查看魔法图鉴。</noscript>
+</body>
+</html>
