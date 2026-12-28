@@ -32,12 +32,13 @@ searchItems.push(...MODS.map(m=>[m.name,'模组清单 · '+m.category,'./mod-lis
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-{current.slug==='magic' && <meta name="description" content="葬送的魔法 Asterweave V50 · Minecraft 1.21.1 NeoForge，39 项可研习魔法与 4 项元素试演，涵盖法杖战斗、女神祈祷、民间生活及远行探索。查阅耗魔、冷却、习得条件和合成材料。"/>}
+{current.slug==='magic' && <meta name="description" content="葬送的魔法 Asterweave V50 · Minecraft 1.21.1 NeoForge，39 项可研习魔法与 5 项元素试演，涵盖法杖战斗、女神祈祷、民间生活及远行探索。查阅耗魔、冷却、习得条件和合成材料。"/>}
 <title>{index ? current.title+' · ':''}奥德赛 ODYSSEY · 整合包设定集</title>
 <link rel="stylesheet" href={current.slug==="magic" ? "./css/site.css?v=9c965bd" : "./css/site.css"} is:inline/>
 <link rel="stylesheet" href="./css/directory.css" is:inline/>
+{current.slug==="magic" && <link rel="stylesheet" href="./css/magic.css?v=50b" is:inline/>}
 <script is:inline defer blocking="render" src="./js/records.js"></script>
-<script is:inline defer blocking="render" src="./js/navigation.js"></script>
+<script is:inline defer blocking="render" src={current.slug==="magic" ? "./js/navigation.js?v=50b" : "./js/navigation.js"}></script>
 {current.manager && <link rel="stylesheet" href="./css/manager.css" is:inline/>}
 {current.manager==='quests' && <script is:inline defer blocking="render" src="./js/graph.js"></script>}
 {current.manager && <script is:inline defer blocking="render" src="./js/manager.js"></script>}

@@ -141,7 +141,7 @@
       sheet.hidden=!match;
       sheet.classList.toggle('showing',match && animate);
     }
-    if(dest?.matches('tr'))dest.scrollIntoView({block:'center'});
+    if(dest?.matches('tr, .guide-grid figure'))dest.scrollIntoView({block:'center'});
   }
   tabs.forEach((tab,i)=>{
     tab.onclick=()=>{

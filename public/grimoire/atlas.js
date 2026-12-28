@@ -91,7 +91,7 @@ function stop(){
   if(teaser.parentNode){teaser.pause();teaser.remove();teaser.removeAttribute('src');teaser.load()}
 }
 function preview(s,box){
- if(navigator.connection?.saveData||s.id==="morgan"||reduced.matches||!matchMedia('(hover:hover)').matches||dialog.open)return;
+ if(navigator.connection?.saveData||s.id==="morgan"||s.id==="excalibur"||reduced.matches||!matchMedia('(hover:hover)').matches||dialog.open)return;
  stop();
  timer=setTimeout(()=>{
   if(!box.isConnected)return;
@@ -243,12 +243,12 @@ function display(s,initial=0){
  $('equipment').textContent=s.equipment;
  let usage=s.usage;
  if(s.group===groups[1]&&!usage.includes('战斗模式'))usage='进入 Epic Fight 战斗模式。'+usage;
- if(s.group===groups[5])usage=usage.replace('有指令权限','有 2 级指令权限')+' 输入 /asterweave preview off 恢复普攻。';
+ if(s.group==='元素试演')usage=usage.replace('有指令权限','有 2 级指令权限')+' 输入 /asterweave preview off 恢复普攻。';
  $('usage').textContent=usage;
  $('note').textContent=s.note;
  $('views').replaceChildren(...s.videos.map((v,i)=>{
     const el=document.createElement('button');
-    el.textContent=s.videos.length===1?'实机演示':v.angle;
+    el.textContent=s.videos.length===1&&s.id!=='excalibur'?'实机演示':v.angle;
     el.disabled=s.videos.length===1;
     el.onclick=()=>{
       history.replaceState(null,'','#'+s.id+'/'+v.key);
@@ -263,7 +263,7 @@ function display(s,initial=0){
  document.querySelector('.paging').hidden=scope.length<2;
  if(!dialog.open){dialog.showModal();document.body.classList.add('locked');$('close').focus({preventScroll:true})}
  dialog.scrollTop=0;
- loadVideo(s.id==='morgan'&&matchMedia('(prefers-reduced-motion: reduce)').matches?1:initial);
+ loadVideo(s.id==='morgan'&&reduced.matches&&s.videos[initial].key==='morgan'?1:initial);
  document.title=s.name+' · 魔法图鉴';
 }
 function openSpell(s,btn){

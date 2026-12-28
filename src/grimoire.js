@@ -5,9 +5,10 @@ const source = readFileSync('public/grimoire/library.js', 'utf8');
 const spells = JSON.parse(source.replace(/^window\.SPELLS\s*=\s*/, '').replace(/;\s*$/, ''));
 export const demos = new Map(spells.map(s => [s.name, './grimoire/index.html#'+s.id]));
 
+export const tomes = new Map(spells.map(s => [s.name, s.icon]));
 export const fieldSpells = spells.filter(s => /^(低阶|中阶).系$/.test(s.trait)).map(s => [
   s.name, s.trait, s.name+'魔导书', s.cost, s.usage.match(/冷却 ([\d.]+ 秒)/)[1], s.summary
 ]);
 export const previewSpells = spells.filter(s => s.group === '元素试演').map(s => [
-  s.name, s.group, '需指令权限', s.cost, '—', s.id === 'morgan' ? '长剑成形，蓄力后踏步下劈，黑红魔力汇成光束。演示含闪白，可切换无白闪版本。' : s.summary
+  s.name, s.group, '需指令权限', s.cost, '—', s.summary
 ]);

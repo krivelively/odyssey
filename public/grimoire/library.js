@@ -1181,30 +1181,62 @@ window.SPELLS = [
   {
     "id": "morgan",
     "name": "黑誓胜利之剑",
-    "summary": "前脚落在后脚的延长线上，长剑自掌心成形。随着蓄力声升高，紫光汇入剑锋，一波波黑红魔力从剑身向外翻卷，掀起地面的碎石。踏步下劈，破空声骤停，两道刃光在轰鸣中合成一束，直冲目标。",
+    "summary": "黑红魔云向剑尖汇聚，碎石沿地裂升起。黑誓在回摆和下劈时保留整道剑光，压至地面时从护手处轰出光炮。",
     "usage": "有指令权限时输入 /asterweave preview morgan，进入 Epic Fight 战斗模式，持杖瞄准后普攻。",
     "cost": "36 MP",
     "equipment": "法杖",
-    "note": "幻化 1.2 秒，原地蓄力 5.4 秒。标准版有三次红白闪光，可切换到「无白闪」。游戏内可在辅助功能中隐藏闪电闪光。直击 16 点，终点 4.5 格内追加 12 点。输入 /morganpixels 1、2 或 3 切换细、标准、粗三档。",
-    "keywords": "黑呆 黑咖喱 黑誓 胜利之剑 黑圣剑 咖喱棒 EX Morgan Excalibur Fate 光炮 暗",
+    "note": "大世界画面来自独立试作，V50 的环境特效不同。44.2 格是剑光长度，不增加伤害范围。 幻化 1.2 秒，蓄力 5.4 秒。标准版含红白闪光。",
+    "keywords": "黑呆 黑咖喱 黑誓 胜利之剑 黑圣剑 咖喱棒 EX Morgan Excalibur Fate 光炮 暗 黑剑 大世界 V4",
     "group": "元素试演",
     "trait": "蓄力轰击",
     "icon": "codex_mirage",
     "mp": 36,
     "videos": [
       {
-        "key": "morgan",
-        "angle": "标准 · 含闪白",
+        "key": "morgan-world",
+        "angle": "大世界 · V4",
+        "seconds": 10.8,
+        "audio": true,
+        "fps": 60,
+        "tip": "白天 ITTR 实录，已关闭全屏闪光。落雷和剑光仍有亮度变化。"
+      },
+      {
+        "key": "morgan-no-flash",
+        "angle": "常规 · 无白闪",
         "seconds": 10.88,
         "audio": true,
         "fps": 60
       },
       {
-        "key": "morgan-no-flash",
-        "angle": "无白闪",
+        "key": "morgan",
+        "angle": "常规 · 含闪白",
         "seconds": 10.88,
         "audio": true,
         "fps": 60
+      }
+    ]
+  },
+  {
+    "id": "excalibur",
+    "name": "誓约胜利之剑",
+    "summary": "七秒蓄力，日光穿过翻卷的云层，地表的金色光纹向剑身聚拢。剑锋斩落，光浪沿地面铺开，云层顺着光炮的方向裂开。",
+    "usage": "有指令权限时输入 /asterweave preview excalibur，进入 Epic Fight 战斗模式，持杖瞄准后普攻。",
+    "cost": "36 MP",
+    "equipment": "法杖",
+    "note": "大世界画面来自独立试作，V50 的环境特效不同。44.2 格是剑光长度，不增加伤害范围。 试作版需要露天施放才能看见云层变化。",
+    "keywords": "金剑 圣剑 圣光 金色 誓约胜利之剑 大世界 光炮 EX 咖喱棒 Excalibur",
+    "group": "元素试演",
+    "trait": "蓄力轰击",
+    "icon": "codex_mirage",
+    "mp": 36,
+    "videos": [
+      {
+        "key": "excalibur-world",
+        "angle": "大世界 · 金剑",
+        "seconds": 12.4,
+        "audio": true,
+        "fps": 60,
+        "tip": "白天 ITTR 实录，已关闭全屏闪光。剑光与终点爆发仍有亮度变化。"
       }
     ]
   }

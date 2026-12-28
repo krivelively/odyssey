@@ -10,7 +10,7 @@ const spells = JSON.parse(src.slice(src.indexOf('['),src.lastIndexOf(']')+1));
 
 test('Every magic row links to exactly one entry and all media are in use', () => {
   const rows = contents.find(c=>c.slug==='magic').sections.find(s=>s.id==='spells').rows;
-  assert.equal(rows.length,43);
+  assert.equal(rows.length,44);
   assert.equal(new Set(rows.map(r=>r[0])).size,spells.length);
   assert.equal(new Set(spells.map(s=>s.id)).size,spells.length);
   for (const row of rows) assert.ok(demos.has(row[0]),row[0]);
@@ -40,4 +40,16 @@ test('School shortcuts lead to basic attacks, short and full holds', () => {
     const {videos}=spells.find(s=>s.id===id);
     for(const kind of ['basic','short','full'])assert.ok(videos.some(v=>v.key.includes(kind)),id+' '+kind);
   }
+});
+
+test('World previews and the six interface captures can be opened directly', () => {
+  for(const id of ['morgan','excalibur']){
+    const s=spells.find(entry=>entry.id===id);
+    assert.equal(s.videos[0].key,id+'-world');
+    assert.ok(s.note.includes('独立试作'));
+  }
+  assert.ok(spells.find(s=>s.id==='morgan').videos.some(v=>v.key==='morgan-no-flash'));
+  const guide=contents.find(c=>c.slug==='magic').sections.find(s=>s.id==='controls');
+  assert.deepEqual(guide.rows.map(r=>r[3]+'.jpg').sort(),readdirSync(root+'guide').sort());
+  assert.equal(guide.rows.length,6);
 });

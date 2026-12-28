@@ -1,0 +1,35 @@
+---
+const {rows}=Astro.props;
+---
+<div class="guide-grid">
+ {rows.map(([title,action,text,image],i)=>
+  <figure id={'controls-'+i}>
+   <a href={'./grimoire/guide/'+image+'.jpg'} aria-label={'放大查看'+title}>
+    <img width="1280" height="720" loading="lazy" src={'./grimoire/guide/'+image+'.jpg'} alt={title+'实机画面'}/>
+    <span aria-hidden="true">＋</span>
+   </a>
+   <figcaption>
+    <h3><small>0{i+1}</small>{title}</h3>
+    <p>{i<4 && <strong>{action}</strong>}{text}</p>
+   </figcaption>
+  </figure>)}
+</div>
+<dialog id="guide-shot" aria-labelledby="guide-caption">
+ <form method="dialog"><span id="guide-caption"></span><button autofocus>关闭 ×</button></form>
+ <img alt=""/>
+</dialog>
+<script>
+ const shot=document.querySelector<HTMLDialogElement>('#guide-shot')!;
+ const picture=shot.querySelector('img')!;
+ for(const a of document.querySelectorAll<HTMLAnchorElement>('.guide-grid a')){
+   a.addEventListener('click',e=>{
+     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!shot.showModal)return;
+     e.preventDefault();
+     picture.src=a.href;
+     picture.alt=a.querySelector('img')!.alt;
+     shot.querySelector('#guide-caption')!.textContent=picture.alt;
+     shot.showModal();
+   });
+ }
+ shot.addEventListener('click',e=>{if(e.target===shot)shot.close()});
+</script>

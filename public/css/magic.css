@@ -1,0 +1,100 @@
+/* Magic keeps the shared chapter shell and borrows the illustrated atlas palette. */
+body[data-page="magic"]{--ink:#203e38;--wash:#eee9da;--line:#d6d6c4;color:var(--ink)}
+.magic{--pine:#174939;--brass:#906224;--leaf:#e8efe1;--cream:#fffdf5}
+.magic .chapter-title{color:var(--pine);margin-bottom:24px}
+.magic .latin,.magic .chapter-seal{color:var(--brass)}
+.magic .framed{background:var(--brass);color:var(--pine)}
+.magic .framed:before{background:#fbf2d7}
+.magic-shelf{display:grid;grid-template-columns:2.3fr 1fr 1fr;gap:12px;margin-bottom:24px}
+.magic .grimoire-link{margin:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:22px 26px;color:var(--pine)}
+.magic .grimoire-link::before{background:linear-gradient(90deg,#fff2cd 1%,#fff4d8eb 27%,transparent 70%),url('../grimoire/assets/valley.png') center 58%/cover}
+.magic .grimoire-title{font-size:28px}
+.magic .grimoire-title small{color:#785221}
+.magic .grimoire-total{color:#253e30;font-weight:500}
+.magic .grimoire-browse{margin:6px 0 0;background:var(--pine);color:#fff8d3;clip-path:var(--step);padding:7px 14px;font-size:15px}
+.magic-shelf .sword{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-width:0;clip-path:var(--step);background:#281723;color:white;overflow:hidden}
+.magic-shelf .sword img,.magic-shelf .sword:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover}
+.magic-shelf .sword:before{content:"";z-index:-1;background:linear-gradient(transparent 28%,#1c0814da 96%)}
+.magic-shelf .sword:last-child:before{background:linear-gradient(transparent 28%,#352607eb 96%)}
+.sword span{display:block;padding:14px 18px;font:700 clamp(17px,1.55vw,23px)/1.5 var(--display);text-shadow:0 1px 3px #000}
+.sword small{display:flex;align-items:center;gap:8px;font:600 13px/1.6 var(--body);letter-spacing:.12em;color:#ffced5}
+.sword:last-child small{color:#fff0ab}
+.sword small:before{content:"";border:5px solid transparent;border-left:8px solid currentColor;border-right:0}
+.magic-shelf a:focus-visible,.magic .tabs button:focus-visible{outline:3px dashed currentColor;outline-offset:-7px}
+@media(prefers-reduced-motion:no-preference){
+ .sword img{transition:transform .38s var(--ease)}
+ .sword:is(:hover,:focus-visible) img{transform:scale(1.05)}
+}
+.magic .tabs button{background:var(--leaf);color:var(--pine)}
+.magic .tabs button[aria-selected=true]{background:var(--pine);color:#ffefbc}
+.magic .register{background:var(--cream);border-color:#7a8d70;color:#283833}
+.magic .register:before,.magic .register:after{background:#976829;box-shadow:calc(100cqi - 6px) 0 #976829}
+.magic .register-head{color:var(--pine)}
+.magic .register-head span,.magic .register-head svg{color:var(--brass)}
+.magic .register thead th{background:#e4ecde;color:#35523e}
+.magic .register tbody tr:nth-child(even){background:#f6f5e9}
+.magic .register tbody tr:hover{background:#edf3e6}
+.magic .register tbody tr:target,.guide-grid figure:target{background:#ffedbe;outline:2px solid var(--brass);outline-offset:-2px}
+.magic .spell-demo{color:var(--pine);gap:7px;text-decoration:none}
+.magic .spell-demo .spell-tome{flex:none;image-rendering:pixelated;width:20px;height:25px;background-size:800% auto;background-repeat:no-repeat}
+.magic .spell-demo .spell-tome.holy{height:20px;background-position:85.714% 0}
+.magic .spell-demo svg{flex:none;color:#9f662b;margin:0}
+.magic .spell-demo:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:4px}
+.magic #spells td:nth-child(2){color:var(--school,#485946);font-weight:500}
+.magic #spells [data-school*="火系"]{--school:#9e3823}
+.magic #spells [data-school*="冰系"]{--school:#096a74}
+.magic #spells [data-school*="雷系"]{--school:#684295}
+.magic #spells [data-school*="水系"]{--school:#225e9c}
+.magic #spells [data-school*="女神"],.magic #spells [data-school*="星系"]{--school:#89551b}
+.magic #spells td:nth-child(4){color:#26598b}
+.magic #spells td:nth-child(5){color:#805329}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:0 24px 24px}
+.guide-grid figure{margin:0;min-width:0;scroll-margin-top:30px}
+.guide-grid a,.guide-grid img{display:block;width:100%;height:auto;position:relative}
+.guide-grid a{cursor:zoom-in;clip-path:var(--step)}
+.guide-grid a span{position:absolute;bottom:10px;right:10px;background:#0d312de8;color:white;font-size:20px;padding:0 8px}
+.guide-grid a:is(:focus-visible,:hover) span{background:#ffe095;color:var(--pine)}
+.guide-grid h3{display:flex;gap:10px;align-items:center;margin:12px 0 6px;color:var(--pine);font:700 20px/1.5 var(--display)}
+.guide-grid small{color:var(--brass);font:600 15px monospace}
+.guide-grid strong{padding:2px 7px;background:#f0e4bd;color:#73460f;font-size:14px;margin-right:8px;white-space:nowrap}
+.guide-grid p{font-size:15px;line-height:1.85}
+#guide-shot{padding:0;background:#132e28;border:0;color:white;max-width:96vw;max-height:96dvh}
+#guide-shot::backdrop{background:#081810de}
+#guide-shot img{display:block;max-width:96vw;max-height:calc(96dvh - 54px)}
+#guide-shot form{display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+#guide-shot button{color:#ffdf8f;min-height:50px}
+body:has(#guide-shot[open]){overflow:hidden}
+@media(min-width:921px){
+ .magic #spells th:nth-child(1){width:17%}
+ .magic #spells th:nth-child(3){width:16%}
+ .magic #spells th:nth-child(4){width:11%}
+ .magic #spells th:first-child{padding-left:16px;padding-right:6px}
+}
+@media(max-width:920px){
+ .magic-shelf{grid-template-columns:1fr 1fr;gap:10px}
+ .magic .grimoire-link{grid-column:1/-1;padding:16px 20px}
+ .magic-shelf .sword{min-height:clamp(104px,21vw,156px)}
+ .magic #spells tbody tr{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+ .magic #spells tbody tr>td:nth-child(2){background:#f2f1e3;border:1px solid #ddd8c7}
+ .magic #spells tbody tr>td:nth-child(4){background:#e6eff4}
+ .magic #spells tbody tr>td:nth-child(5){background:#f4ecd8}
+ .magic .tabs button{padding-inline:12px}
+}
+@media(max-width:720px){
+ .magic .grimoire-link{padding:14px 16px;gap:2px}
+ .magic .grimoire-title{font-size:23px}
+ .magic .grimoire-total{font-size:13px}
+ .magic .grimoire-link::before{background-image:linear-gradient(90deg,#fff2cd 0%,#fff4d8de 35%,transparent 72%),url('../grimoire/assets/valley.png')}
+ .magic .tabs button{font-size:clamp(13px,3.8vw,16px);padding:0;white-space:nowrap}
+ .magic .sword span{padding:9px 12px;font-size:clamp(14px,4.1vw,18px)}
+ .magic .sword small{font-size:11px}
+ .magic-shelf{margin-bottom:16px;gap:7px}
+ .guide-grid{grid-template-columns:1fr;padding:0 14px 20px;gap:20px}
+ .magic .spell-demo{gap:4px}
+ .magic .spell-demo .spell-tome.holy{height:16px}
+ .magic .spell-demo .spell-tome{width:16px;height:20px}
+}
+@media(max-width:365px){
+ .magic .spell-demo .spell-tome{display:none}
+ .magic .sword span{padding:8px}
+}
