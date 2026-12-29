@@ -10,7 +10,7 @@ const spells = JSON.parse(src.slice(src.indexOf('['),src.lastIndexOf(']')+1));
 
 test('Every magic row links to exactly one entry and all media are in use', () => {
   const rows = contents.find(c=>c.slug==='magic').sections.find(s=>s.id==='spells').rows;
-  assert.equal(rows.length,44);
+  assert.equal(rows.length,56);
   assert.equal(new Set(rows.map(r=>r[0])).size,spells.length);
   assert.equal(new Set(spells.map(s=>s.id)).size,spells.length);
   for (const row of rows) assert.ok(demos.has(row[0]),row[0]);
@@ -42,14 +42,44 @@ test('School shortcuts lead to basic attacks, short and full holds', () => {
   }
 });
 
-test('World previews and the six interface captures can be opened directly', () => {
-  for(const id of ['morgan','excalibur']){
-    const s=spells.find(entry=>entry.id===id);
-    assert.equal(s.videos[0].key,id+'-world');
-    assert.ok(s.note.includes('独立试作'));
+const sections = contents.find(c=>c.slug==='magic').sections;
+const rowsFor = id => sections.find(s=>s.id===id).rows;
+
+test('The V67 catalogue leads with the twelve additions and keeps only the latest cuts', () => {
+  const ids = ['driftbubble','arcshift','rimemirror','firefinch','peal','launchwave',
+    'frosteave','cinderscythe','volthook','backflow','frostbell','windbow'];
+  assert.deepEqual(spells.slice(0,12).map(s=>s.id),ids);
+  assert.deepEqual(rowsFor('spells').slice(0,12).map(r=>r[0]),spells.slice(0,12).map(s=>s.name));
+  for(const id of [...ids,'flight','gale','breeze']){
+    const s = spells.find(entry=>entry.id===id);
+    assert.equal(s.videos[0].key,id+'-67');
   }
-  assert.ok(spells.find(s=>s.id==='morgan').videos.some(v=>v.key==='morgan-no-flash'));
-  const guide=contents.find(c=>c.slug==='magic').sections.find(s=>s.id==='controls');
-  assert.deepEqual(guide.rows.map(r=>r[3]+'.jpg').sort(),readdirSync(root+'guide').sort());
-  assert.equal(guide.rows.length,6);
+  for(const id of ['morgan','excalibur']){
+    const s = spells.find(entry=>entry.id===id);
+    assert.deepEqual(s.videos.map(v=>v.key),[id+'-world']);
+    assert.match(s.usage,/滚轮.*V/);
+  }
+});
+
+test('Each resonance lesson shares a playable clip with its spell', () => {
+  const rows = rowsFor('resonance');
+  assert.equal(rows.length,9);
+  assert.equal(new Set(rows.map(r=>r[3])).size,9);
+  for(const [pair,,tip,key,id] of rows){
+    const v = spells.find(s=>s.id===id).videos.find(v=>v.key===key);
+    assert.equal(v.angle,pair);
+    assert.equal(v.tip,tip);
+    for(const name of pair.split(' × '))assert.ok(demos.has(name),name);
+  }
+});
+
+test('Wheel and training guides have matching recordings and posters', () => {
+  assert.equal(rowsFor('controls').length,5);
+  assert.equal(rowsFor('growth').length,4);
+  const items = [...rowsFor('controls'),...rowsFor('growth')];
+  const files = items.flatMap(row=>[row[3]+'.jpg',row[3]+'.mp4']);
+  assert.deepEqual(files.sort(), readdirSync(root+'guide').sort());
+  for(const file of files)assert.ok(statSync(root+'guide/'+file).size>0);
+  assert.match(rowsFor('controls').flat().join(' '),/滚轮.*左键/);
+  assert.doesNotMatch(src+items.flat().join(' '),/按 Tab|按住武器固有技能键|按 K 装备/);
 });

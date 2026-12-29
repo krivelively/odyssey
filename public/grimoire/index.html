@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>魔法图鉴 · 葬送的魔法 Asterweave</title>
-  <meta name="description" content="翻阅葬送的魔法 V50 的魔法图鉴，查看 44 种魔法的实机录像、施放方法与魔力消耗。">
+  <meta name="description" content="翻阅葬送的魔法 V67 的魔法图鉴，查看 56 种魔法的实机录像、施放方法与魔力消耗。">
   <link rel="icon" type="image/svg+xml" href="assets/book.svg">
-  <link rel="stylesheet" href="style.css?v=50b">
+  <link rel="stylesheet" href="style.css?v=67a">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('aw.theme')||'day'}catch{}</script>
-  <script src="library.js?v=50b" defer></script>
-  <script src="atlas.js?v=50b" defer></script>
+  <script src="library.js?v=67a" defer></script>
+  <script src="atlas.js?v=67a" defer></script>
 </head>
 <body>
 <header>
@@ -33,7 +33,7 @@
    <div class="lede">
     <div class="eyebrow"><i class="star"></i><span id="english">SPELL COMPENDIUM</span><span class="rule"></span></div>
     <h1 id="heading">魔法图鉴</h1>
-    <p id="summary">收录 <strong>44</strong> 种魔法 <span class="diamond"></span> V50 · 720p 实机演示</p>
+    <p id="summary">收录 <strong>56</strong> 种魔法 <span class="diamond"></span> V67 · 720p 实机演示</p>
     <button id="random" class="green"><span id="dice"></span>随机翻阅</button>
    </div>
   </div>
@@ -46,10 +46,15 @@
      <a href="#rime/basic">冰系</a><a href="#undertide/basic">水系</a>
     </div>
     <details><summary>怎么切换系别？</summary>
-     <p>战斗模式下持杖，长按「魔法记忆」键（默认 <kbd>&#96;</kbd>），按 Tab 进入系别页，指向图标后松开记忆键。普攻与蓄力一起切换，V 键法术独立保留。</p>
-     <p>研习对应系别的魔法后即可选择。选「跟随装备」恢复原来的普攻与法杖蓄力。法术页用 A / D 翻页，E 整理，滚轮或数字键选中，右键取消。 <a href="../magic.html#controls">查看操作实拍 →</a></p>
+     <p>战斗模式下持杖。按住数字 1 左侧的反引号键 <kbd>&#96;</kbd> 并滚动滚轮，普攻与左键蓄力一起切换。松开后直接滚动，选择轮盘中央的 V 键法术。</p>
+     <p>按住反引号再按 E 整理法术。按住 Alt 滚动可切换物品栏。</p>
     </details>
    </section>
+   <nav class="bookmarks" aria-label="魔法实战指南">
+    <a href="../magic.html#resonance">魔法共鸣</a>
+    <a href="../magic.html#controls">法术轮盘</a>
+    <a href="../magic.html#growth">培养系统</a>
+   </nav>
    <div class="tools">
     <div class="schools" id="schools" role="group" aria-label="魔法分类"></div>
     <div class="sorting">
@@ -69,7 +74,7 @@
    </div>
  </div>
 </main>
-<footer class="wrap"><div><i class="star"></i>ASTERWEAVE <span>·</span> 葬送的魔法　V50</div><span>Minecraft 1.21.1　/　NeoForge</span><button id="toTop">回到顶部<i data-icon="up"></i></button></footer>
+<footer class="wrap"><div><i class="star"></i>ASTERWEAVE <span>·</span> 葬送的魔法　V67</div><span>Minecraft 1.21.1　/　NeoForge</span><button id="toTop">回到顶部<i data-icon="up"></i></button></footer>
 <dialog aria-labelledby="spellName" id="detail">
  <div class="modalInner">
   <div class="dialogHead">

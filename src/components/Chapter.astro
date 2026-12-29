@@ -1,7 +1,7 @@
 ---
 import {contents} from '../pages-data';
 import Guide from './Guide.astro';
-import {demos, tomes} from '../grimoire.js';
+import {demos, tomes, latestSpells} from '../grimoire.js';
 import Manager from './Manager.astro';
 import Icon from './Icon.astro';
 import {seal} from '../ornaments';
@@ -21,14 +21,14 @@ const tabs=sections.length>1;
  {slug==='magic' && (
   <div class="magic-shelf">
   <a class="grimoire-link" href="./grimoire/index.html">
-   <span class="grimoire-title">魔法图鉴<small>V50</small></span>
+   <span class="grimoire-title">魔法图鉴<small>V67</small></span>
    <span class="grimoire-total">{demos.size} 种魔法 · 720p 实机演示</span>
    <span class="grimoire-browse">翻阅图鉴<span aria-hidden="true"><Icon name="arrow" size="20"/><Icon name="arrow" size="20"/></span></span>
   </a>
   {['黑誓胜利之剑','誓约胜利之剑'].map((name,i)=>
-   <a class="sword" href={demos.get(name)} aria-label={name+'，播放大世界试作'}>
+   <a class="sword" href={demos.get(name)} aria-label={name+'，播放大世界实录'}>
     <img src={'./grimoire/media/'+(i?'excalibur':'morgan')+'-world.jpg'} width="640" height="360" alt=""/>
-    <span><small>大世界试作</small>{name}</span>
+    <span><small>大世界实录</small>{name}</span>
    </a>)}
   </div>
  )}
@@ -43,9 +43,12 @@ const tabs=sections.length>1;
    <section id={s.id} class="register" hidden={i>0} role={tabs?'tabpanel':'region'} aria-label={s.title} tabindex="0">
     <div class="register-head">
      <h2><Icon name="diamond" size="7"/>{s.title}</h2>
-     <span>共 {s.rows.length} 项</span>
+     <span>
+      {s.id==='spells' && <a class="latest" href="./grimoire/index.html?q=V67">看新增 {latestSpells.length} 项</a>}
+      共 {s.rows.length} 项
+     </span>
     </div>
-    {s.id==='controls' ? <Guide rows={s.rows}/> : <div class="table-scroll">
+    {slug==='magic' && ['resonance','controls','growth'].includes(s.id) ? <Guide rows={s.rows} section={s.id}/> : <div class="table-scroll">
      <table>
       <caption class="sr">{title} · {s.title}</caption>
       <thead><tr>{s.columns.map(c=><th scope="col">{c}</th>)}</tr></thead>

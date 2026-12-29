@@ -1,35 +1,73 @@
 ---
-const {rows}=Astro.props;
+const {rows,section}=Astro.props;
+const folder='./grimoire/'+(section==='resonance'?'media':'guide')+'/';
+const [title,action,tip,key,owner]=rows[0];
+const atlas=(id,part)=>'./grimoire/index.html#'+id+'/'+part;
 ---
-<div class="guide-grid">
- {rows.map(([title,action,text,image],i)=>
-  <figure id={'controls-'+i}>
-   <a href={'./grimoire/guide/'+image+'.jpg'} aria-label={'放大查看'+title}>
-    <img width="1280" height="720" loading="lazy" src={'./grimoire/guide/'+image+'.jpg'} alt={title+'实机画面'}/>
-    <span aria-hidden="true">＋</span>
-   </a>
-   <figcaption>
-    <h3><small>0{i+1}</small>{title}</h3>
-    <p>{i<4 && <strong>{action}</strong>}{text}</p>
-   </figcaption>
-  </figure>)}
+<div class="guide-player">
+ <figure>
+  <video controls playsinline preload="none" width="1280" height="720" aria-label={title}
+   src={folder+key+'.mp4'} poster={folder+key+'.jpg'}></video>
+  <figcaption aria-live="polite">
+   <div><strong>{action}</strong><h3>{title}</h3></div>
+   <p>{tip}</p>
+   {owner && <a href={atlas(owner,key)}>在图鉴中查看招式与慢放 →</a>}
+  </figcaption>
+ </figure>
+ <ol class="guide-list" aria-label="选择演示">
+  {rows.map(([label,detail,text,clip,spell],i)=>
+   <li>
+    <a href={folder+clip+'.mp4'} id={section+'-'+i} aria-current={i===0?'true':undefined}
+       data-tip={text} data-atlas={spell && atlas(spell,clip)}>
+      <img loading="lazy" width="96" height="54" src={folder+clip+'.jpg'} alt=""/>
+      <span><small>{detail}</small><b>{label}</b></span>
+      <i aria-hidden="true"></i>
+    </a>
+   </li>
+  )}
+ </ol>
 </div>
-<dialog id="guide-shot" aria-labelledby="guide-caption">
- <form method="dialog"><span id="guide-caption"></span><button autofocus>关闭 ×</button></form>
- <img alt=""/>
-</dialog>
 <script>
- const shot=document.querySelector<HTMLDialogElement>('#guide-shot')!;
- const picture=shot.querySelector('img')!;
- for(const a of document.querySelectorAll<HTMLAnchorElement>('.guide-grid a')){
-   a.addEventListener('click',e=>{
-     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!shot.showModal)return;
-     e.preventDefault();
-     picture.src=a.href;
-     picture.alt=a.querySelector('img')!.alt;
-     shot.querySelector('#guide-caption')!.textContent=picture.alt;
-     shot.showModal();
-   });
+ for(const guide of document.querySelectorAll<HTMLElement>('.guide-player')){
+   const player=guide.querySelector('video')!;
+   const panel=guide.closest<HTMLElement>('[role=tabpanel]')!;
+   const entries=[...guide.querySelectorAll<HTMLAnchorElement>('.guide-list a')];
+   const figure=guide.querySelector('figure')!;
+   const link=figure.querySelector('a');
+   let current=entries[0];
+   function choose(entry:HTMLAnchorElement){
+     if(entry===current)return;
+     current.removeAttribute('aria-current');
+     current=entry;
+     entry.setAttribute('aria-current','true');
+     const label=entry.querySelector('b')!.textContent!;
+     player.pause();
+     player.poster=entry.querySelector('img')!.src;
+     player.src=entry.href;
+     player.setAttribute('aria-label',label);
+     figure.querySelector('h3')!.textContent=label;
+     figure.querySelector('strong')!.textContent=entry.querySelector('small')!.textContent;
+     figure.querySelector('p')!.textContent=entry.dataset.tip!;
+     if(link)link.href=entry.dataset.atlas!;
+   }
+   function fromHash(){
+     const entry=entries.find(a=>'#'+a.id===location.hash);
+     if(!entry)return;
+     choose(entry);
+     requestAnimationFrame(()=>{if(!panel.hidden)figure.scrollIntoView({block:'nearest'})});
+   }
+   for(const entry of entries){
+     entry.addEventListener('click',e=>{
+       if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return;
+       e.preventDefault();
+       choose(entry);
+       history.replaceState(null,'','#'+entry.id);
+       player.play().catch(()=>{});
+       figure.scrollIntoView({block:'nearest'});
+     });
+   }
+   new MutationObserver(()=>{if(panel.hidden)player.pause()}).observe(panel,{attributes:true,attributeFilter:['hidden']});
+   window.addEventListener('hashchange',fromHash);
+   fromHash();
  }
- shot.addEventListener('click',e=>{if(e.target===shot)shot.close()});
 </script>

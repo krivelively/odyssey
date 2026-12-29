@@ -224,12 +224,12 @@ tr:target{outline:2px solid black;outline-offset:-2px}
 .magic #mechanics th:nth-child(3){width:30%}
 .magic #mechanics th:nth-child(4){width:15%}
 .magic #mechanics th:nth-child(5){width:24%}
-.magic #growth th:nth-child(1){width:13%}
-.magic #growth th:nth-child(2){width:15%}
-.magic #growth th:nth-child(3){width:18%}
-.magic #growth th:nth-child(4){width:28%}
-.magic #growth th:nth-child(5){width:11%}
-.magic #growth th:nth-child(6){width:15%}
+.magic #recipes th:nth-child(1){width:13%}
+.magic #recipes th:nth-child(2){width:15%}
+.magic #recipes th:nth-child(3){width:18%}
+.magic #recipes th:nth-child(4){width:28%}
+.magic #recipes th:nth-child(5){width:11%}
+.magic #recipes th:nth-child(6){width:15%}
 }
 @media (min-width:921px) and (max-width:1150px){
   .magic .register table th,.magic .register table td{padding-inline:9px}
@@ -271,12 +271,12 @@ tr:target{outline:2px solid black;outline-offset:-2px}
     background:var(--wash);padding:9px 10px;line-height:1.5;
   }
   .magic #spells tbody tr>td:last-child,.magic #mechanics tbody tr>td:last-child,
-  .magic #mechanics tbody tr>td:nth-child(3),.magic #growth tbody tr>td:nth-child(4){
+  .magic #mechanics tbody tr>td:nth-child(3),.magic #recipes tbody tr>td:nth-child(4){
     grid-column:1/-1;
   }
   .magic #spells tbody tr>td:last-child{border-top:1px solid rgb(0 0 0/.13);padding-top:11px}
   .magic #mechanics tbody tr>td:nth-child(2),.magic #mechanics tbody tr>td:nth-child(4){grid-column:1/-1}
-  .magic #growth tbody tr>td:nth-child(4){background:var(--wash);padding:10px 12px}
+  .magic #recipes tbody tr>td:nth-child(4){background:var(--wash);padding:10px 12px}
 }
 @media (max-width:480px){
   .magic .register-head{padding:14px 15px}

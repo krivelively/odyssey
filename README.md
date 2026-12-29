@@ -2,7 +2,7 @@
 
 [访问设定集](https://krivelively.github.io/odyssey/) · [葬送的魔法](https://krivelively.github.io/odyssey/magic.html)
 
-使用 Astro 生成的 Minecraft 整合包设定集。[魔法图鉴](https://krivelively.github.io/odyssey/grimoire/) 收录 V50 的 39 项可研习魔法和 4 项元素试演。魔法一览按名称关联演示，视频与同名封面位于 public/grimoire/media。任务与商店提供独立的本地编辑器。
+使用 Astro 生成的 Minecraft 整合包设定集。[魔法图鉴](https://krivelively.github.io/odyssey/grimoire/) 收录 V67 的 51 项可研习魔法和 5 项元素试演。魔法一览按名称关联演示，视频与同名封面位于 `public/grimoire/media`。魔法共鸣与图鉴共用录像，轮盘和培养教程放在 `public/grimoire/guide`。全部视频为 720p60。任务与商店提供独立的本地编辑器。
 
 ## 本地编辑
 

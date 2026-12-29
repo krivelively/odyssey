@@ -433,3 +433,9 @@ dd{font-weight:600}
  .school-links{order:3;width:100%;justify-content:space-between;gap:2px}
  .school-links a{font-size:15px;gap:5px}
 }
+
+.bookmarks{display:flex;align-items:center;gap:clamp(14px,3vw,36px);padding-top:12px}
+.bookmarks a{display:inline-flex;align-items:center;gap:7px;color:var(--leaf);font:16px/2 var(--story);text-decoration:none}
+.bookmarks a::before{content:"";width:8px;height:13px;background:var(--gold);clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
+.bookmarks a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:480px){.bookmarks{justify-content:space-between}.bookmarks a{font-size:14px}}

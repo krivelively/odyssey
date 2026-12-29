@@ -146,7 +146,7 @@ function render(){
  if(['low','high'].includes(sort.value))filtered.sort((a,b)=>(sort.value==='low'?1:-1)*(a.mp-b.mp));
  $('heading').textContent=shelf?'我的收藏':'魔法图鉴';
  $('english').textContent=shelf?'MY COLLECTION':'SPELL COMPENDIUM';
- $('summary').innerHTML=(shelf?'已收藏 ':'收录 ')+'<strong>'+src.length+'</strong> 种魔法 <span class="diamond"></span> V50 · 720p 实机演示';
+ $('summary').innerHTML=(shelf?'已收藏 ':'收录 ')+'<strong>'+src.length+'</strong> 种魔法 <span class="diamond"></span> V67 · 720p 实机演示';
  $('random').disabled=!filtered.length;
  gallery.replaceChildren(...filtered.map(card));
  $('result').hidden=!(group||hasQuery);
@@ -161,6 +161,7 @@ function reveal(){
  if(y<0)scrollToY(window.scrollY+y);
 }
 function clearFilters(){
+ if(location.search)history.replaceState(null,'',location.pathname+location.hash);
  group=0;
  $('query').value='';
  $('schools').scrollLeft=0;
@@ -183,7 +184,14 @@ $('all').onclick=$('back').onclick=()=>switchShelf(false);
 $('shelf').onclick=()=>switchShelf(true);
 $('reset').onclick=clearFilters;
 $('sort').onchange=()=>{render();reveal()};
-$('query').oninput=()=>{render();reveal()};
+$('query').oninput=()=>{
+ const url=new URL(location.href);
+ if($('query').value)url.searchParams.set('q',$('query').value);
+ else url.searchParams.delete('q');
+ history.replaceState(null,'',url);
+ render();
+ reveal();
+};
 $('toTop').onclick=()=>scrollToY(0);
 for(const mode of ['grid','list'])$(mode+'Mode').onclick=()=>{list=mode==='list';write('list',list);render();reveal()};
 $('random').onclick=()=>{if(filtered.length)openSpell(filtered[Math.floor(Math.random()*filtered.length)],$('random'))};
@@ -243,12 +251,12 @@ function display(s,initial=0){
  $('equipment').textContent=s.equipment;
  let usage=s.usage;
  if(s.group===groups[1]&&!usage.includes('战斗模式'))usage='进入 Epic Fight 战斗模式。'+usage;
- if(s.group==='元素试演')usage=usage.replace('有指令权限','有 2 级指令权限')+' 输入 /asterweave preview off 恢复普攻。';
+ if(s.group==='元素试演'&&usage.includes('/asterweave preview'))usage=usage.replace('有指令权限','有 2 级指令权限')+' 输入 /asterweave preview off 恢复普攻。';
  $('usage').textContent=usage;
  $('note').textContent=s.note;
  $('views').replaceChildren(...s.videos.map((v,i)=>{
     const el=document.createElement('button');
-    el.textContent=s.videos.length===1&&s.id!=='excalibur'?'实机演示':v.angle;
+    el.textContent=v.angle||'实机演示';
     el.disabled=s.videos.length===1;
     el.onclick=()=>{
       history.replaceState(null,'','#'+s.id+'/'+v.key);
@@ -263,7 +271,7 @@ function display(s,initial=0){
  document.querySelector('.paging').hidden=scope.length<2;
  if(!dialog.open){dialog.showModal();document.body.classList.add('locked');$('close').focus({preventScroll:true})}
  dialog.scrollTop=0;
- loadVideo(s.id==='morgan'&&reduced.matches&&s.videos[initial].key==='morgan'?1:initial);
+ loadVideo(initial);
  document.title=s.name+' · 魔法图鉴';
 }
 function openSpell(s,btn){
@@ -319,6 +327,7 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+$('query').value=new URLSearchParams(location.search).get('q')||'';
 render();
 route();
 })();

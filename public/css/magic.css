@@ -30,11 +30,14 @@ body[data-page="magic"]{--ink:#203e38;--wash:#eee9da;--line:#d6d6c4;color:var(--
 .magic .register{background:var(--cream);border-color:#7a8d70;color:#283833}
 .magic .register:before,.magic .register:after{background:#976829;box-shadow:calc(100cqi - 6px) 0 #976829}
 .magic .register-head{color:var(--pine)}
+.magic .latest{margin-right:1em;color:var(--pine);text-decoration:underline;text-underline-offset:4px}
+.magic .latest:hover{color:var(--brass)}
+@media(max-width:365px){.magic .latest{margin-right:6px}.magic .register-head h2{gap:5px}}
 .magic .register-head span,.magic .register-head svg{color:var(--brass)}
 .magic .register thead th{background:#e4ecde;color:#35523e}
 .magic .register tbody tr:nth-child(even){background:#f6f5e9}
 .magic .register tbody tr:hover{background:#edf3e6}
-.magic .register tbody tr:target,.guide-grid figure:target{background:#ffedbe;outline:2px solid var(--brass);outline-offset:-2px}
+.magic .register tbody tr:target{background:#ffedbe;outline:2px solid var(--brass);outline-offset:-2px}
 .magic .spell-demo{color:var(--pine);gap:7px;text-decoration:none}
 .magic .spell-demo .spell-tome{flex:none;image-rendering:pixelated;width:20px;height:25px;background-size:800% auto;background-repeat:no-repeat}
 .magic .spell-demo .spell-tome.holy{height:20px;background-position:85.714% 0}
@@ -48,22 +51,41 @@ body[data-page="magic"]{--ink:#203e38;--wash:#eee9da;--line:#d6d6c4;color:var(--
 .magic #spells [data-school*="女神"],.magic #spells [data-school*="星系"]{--school:#89551b}
 .magic #spells td:nth-child(4){color:#26598b}
 .magic #spells td:nth-child(5){color:#805329}
-.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:0 24px 24px}
-.guide-grid figure{margin:0;min-width:0;scroll-margin-top:30px}
-.guide-grid a,.guide-grid img{display:block;width:100%;height:auto;position:relative}
-.guide-grid a{cursor:zoom-in;clip-path:var(--step)}
-.guide-grid a span{position:absolute;bottom:10px;right:10px;background:#0d312de8;color:white;font-size:20px;padding:0 8px}
-.guide-grid a:is(:focus-visible,:hover) span{background:#ffe095;color:var(--pine)}
-.guide-grid h3{display:flex;gap:10px;align-items:center;margin:12px 0 6px;color:var(--pine);font:700 20px/1.5 var(--display)}
-.guide-grid small{color:var(--brass);font:600 15px monospace}
-.guide-grid strong{padding:2px 7px;background:#f0e4bd;color:#73460f;font-size:14px;margin-right:8px;white-space:nowrap}
-.guide-grid p{font-size:15px;line-height:1.85}
-#guide-shot{padding:0;background:#132e28;border:0;color:white;max-width:96vw;max-height:96dvh}
-#guide-shot::backdrop{background:#081810de}
-#guide-shot img{display:block;max-width:96vw;max-height:calc(96dvh - 54px)}
-#guide-shot form{display:flex;align-items:center;justify-content:space-between;padding:0 14px}
-#guide-shot button{color:#ffdf8f;min-height:50px}
-body:has(#guide-shot[open]){overflow:hidden}
+.magic #spells [data-school*="风系"]{--school:#187461}
+.magic .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.magic .tabs button{padding:0 6px;min-width:0;gap:8px}
+.magic .tabs [aria-selected=true]::after{content:"";position:absolute;bottom:0;left:40%;width:20%;height:3px;background:#e1b866}
+.guide-player{display:grid;grid-template-columns:minmax(0,1fr) minmax(278px,30%);gap:clamp(15px,2.2cqi,28px);padding:0 24px 26px;align-items:start}
+.guide-player figure{margin:0;position:sticky;top:18px;min-width:0;scroll-margin:24px}
+.guide-player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#122c26;outline:1px solid #143c30;outline-offset:-1px}
+.guide-player figcaption{padding:18px 0 0;color:#35493c}
+.guide-player figcaption div{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.guide-player h3{font:700 clamp(20px,2.1cqi,26px)/1.4 var(--display);color:var(--pine);margin:0}
+.guide-player strong{background:#f3e8c9;color:#744917;font:600 14px/1.65 var(--body);padding:2px 9px;clip-path:var(--step)}
+.guide-player p{margin:10px 0 0;font-size:16px;line-height:1.85}
+.guide-player figcaption a{display:inline-block;font-size:14px;color:var(--pine);margin-top:12px;text-decoration:underline;text-underline-offset:4px}
+.guide-list{margin:0;padding:0;list-style:none}
+.guide-list li+li{border-top:1px solid #dedfcc}
+.guide-list a{display:grid;grid-template-columns:clamp(62px,7.4cqi,96px) 1fr 8px;align-items:center;gap:12px;min-height:66px;padding:8px 12px;color:var(--pine);text-decoration:none}
+.guide-list a:hover{background:var(--leaf)}
+.guide-list a:focus-visible{outline:2px dashed var(--brass);outline-offset:-3px}
+.guide-list img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.guide-list small{display:block;color:var(--brass);font:500 13px/1.5 var(--body)}
+.guide-list b{display:block;font:700 16px/1.5 var(--display)}
+.guide-list [aria-current]{background:var(--pine);color:#fffbe8;clip-path:var(--step)}
+.guide-list [aria-current] small{color:#ffd893}
+.guide-list [aria-current] i{border:5px solid transparent;border-left:7px solid #ffd893;border-right:none}
+@container(max-width:940px){
+ .magic .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .magic .tabs button{min-height:46px}
+}
+@container(max-width:780px){
+ .guide-player{grid-template-columns:minmax(0,1fr);padding:0 14px 18px}
+ .guide-player figure{position:static}
+ .guide-player figcaption{padding-top:12px}
+ .guide-player p{font-size:15px}
+ .guide-list a{grid-template-columns:85px 1fr 8px}
+}
 @media(min-width:921px){
  .magic #spells th:nth-child(1){width:17%}
  .magic #spells th:nth-child(3){width:16%}
@@ -89,7 +111,6 @@ body:has(#guide-shot[open]){overflow:hidden}
  .magic .sword span{padding:9px 12px;font-size:clamp(14px,4.1vw,18px)}
  .magic .sword small{font-size:11px}
  .magic-shelf{margin-bottom:16px;gap:7px}
- .guide-grid{grid-template-columns:1fr;padding:0 14px 20px;gap:20px}
  .magic .spell-demo{gap:4px}
  .magic .spell-demo .spell-tome.holy{height:16px}
  .magic .spell-demo .spell-tome{width:16px;height:20px}
