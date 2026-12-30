@@ -1,7 +1,7 @@
 ---
 import {contents} from '../pages-data';
 import Guide from './Guide.astro';
-import {demos, tomes, latestSpells} from '../grimoire.js';
+import {demos, tomes, arcanaSpells} from '../grimoire.js';
 import Manager from './Manager.astro';
 import Icon from './Icon.astro';
 import {seal} from '../ornaments';
@@ -21,7 +21,7 @@ const tabs=sections.length>1;
  {slug==='magic' && (
   <div class="magic-shelf">
   <a class="grimoire-link" href="./grimoire/index.html">
-   <span class="grimoire-title">魔法图鉴<small>V67</small></span>
+   <span class="grimoire-title">魔法图鉴<small>含咒术整合版</small></span>
    <span class="grimoire-total">{demos.size} 种魔法 · 720p 实机演示</span>
    <span class="grimoire-browse">翻阅图鉴<span aria-hidden="true"><Icon name="arrow" size="20"/><Icon name="arrow" size="20"/></span></span>
   </a>
@@ -44,7 +44,7 @@ const tabs=sections.length>1;
     <div class="register-head">
      <h2><Icon name="diamond" size="7"/>{s.title}</h2>
      <span>
-      {s.id==='spells' && <a class="latest" href="./grimoire/index.html?q=V67">看新增 {latestSpells.length} 项</a>}
+      {s.id==='spells' && <a class="latest" href="./grimoire/index.html?q=咒术">咒术整合版 · {arcanaSpells.length} 招</a>}
       共 {s.rows.length} 项
      </span>
     </div>

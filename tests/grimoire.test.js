@@ -10,7 +10,7 @@ const spells = JSON.parse(src.slice(src.indexOf('['),src.lastIndexOf(']')+1));
 
 test('Every magic row links to exactly one entry and all media are in use', () => {
   const rows = contents.find(c=>c.slug==='magic').sections.find(s=>s.id==='spells').rows;
-  assert.equal(rows.length,56);
+  assert.equal(rows.length,59);
   assert.equal(new Set(rows.map(r=>r[0])).size,spells.length);
   assert.equal(new Set(spells.map(s=>s.id)).size,spells.length);
   for (const row of rows) assert.ok(demos.has(row[0]),row[0]);
@@ -82,4 +82,16 @@ test('Wheel and training guides have matching recordings and posters', () => {
   for(const file of files)assert.ok(statSync(root+'guide/'+file).size>0);
   assert.match(rowsFor('controls').flat().join(' '),/滚轮.*左键/);
   assert.doesNotMatch(src+items.flat().join(' '),/按 Tab|按住武器固有技能键|按 K 装备/);
+});
+
+test('V71 integration footage is labelled and keeps the full in-game cuts', () => {
+  const branch = spells.filter(s => s.trait==='咒术整合版');
+  assert.deepEqual(branch.map(s=>s.id), ['worldcut','hollow','furnace']);
+  assert.deepEqual(branch.map(s=>s.videos[0].seconds),[6.05,15.15,25.75]);
+  for(const s of branch){
+    assert.match(s.note,/V71.*2 级指令权限/);
+    assert.deepEqual(s.videos.map(v=>v.key),[s.id+'-arc71']);
+    const row = rowsFor('spells').find(r=>r[0]===s.name);
+    assert.deepEqual(row.slice(1,4),['V71 · 咒术','整合版 · 2 级指令权限',s.cost]);
+  }
 });

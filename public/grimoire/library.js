@@ -1588,5 +1588,77 @@ window.SPELLS = [
         "tip": "白天 ITTR 实录，已关闭全屏闪光。剑光与终点爆发仍有亮度变化。"
       }
     ]
+  },
+  {
+    "id": "worldcut",
+    "name": "空间斩",
+    "summary": "一道蓝白裂缝斜切敌阵，沿途的石块被掀起。",
+    "cost": "32 MP",
+    "mp": 32,
+    "icon": "codex_space",
+    "equipment": "法杖",
+    "note": "仅限 V71 咒术整合版，需 2 级指令权限。录像取自整合版 11，保留技能音效。",
+    "usage": "进入 Epic Fight 战斗模式。持杖用滚轮选中空间斩。让几名敌人排成一线，瞄准后按 V。冷却 6.5 秒。",
+    "group": "战斗魔法",
+    "trait": "咒术整合版",
+    "keywords": "V71 咒术 空间 裂缝 斩击",
+    "videos": [
+      {
+        "key": "worldcut-arc71",
+        "seconds": 6.05,
+        "fps": 60,
+        "audio": true,
+        "angle": "斜斩",
+        "tip": "看裂缝张开时的蓝白边缘，再沿斩线看远处的目标。"
+      }
+    ]
+  },
+  {
+    "id": "hollow",
+    "name": "虚式·茈",
+    "summary": "苍与赫在身前交汇，凝成紫色球体，贯穿前方敌阵。",
+    "cost": "42 MP",
+    "mp": 42,
+    "icon": "chapter_void",
+    "equipment": "双手留空",
+    "note": "仅限 V71 咒术整合版，需 2 级指令权限。录像取自整合版 16，保留技能音效。",
+    "usage": "进入 Epic Fight 战斗模式。持杖用滚轮选中虚式·茈，再切到空槽，副手也留空。瞄准后轻按 V，蓄力期间拿起物品会打断施法。冷却 10.5 秒。",
+    "group": "战斗魔法",
+    "trait": "咒术整合版",
+    "keywords": "V71 咒术 虚式茈 茈 苍 赫 空手 紫",
+    "videos": [
+      {
+        "key": "hollow-arc71",
+        "seconds": 15.15,
+        "fps": 60,
+        "audio": true,
+        "angle": "空手施法",
+        "tip": "第 4 秒起看两球绕行，第 7 秒后看侧身出手。汇聚时有短暂强光。"
+      }
+    ]
+  },
+  {
+    "id": "furnace",
+    "name": "灶·开",
+    "summary": "拉弓射出火矢，命中时爆燃一次。火柱随后逐渐收拢，余焰不再造成伤害。",
+    "cost": "38 MP",
+    "mp": 38,
+    "icon": "codex_vollzanbel",
+    "equipment": "法杖",
+    "note": "仅限 V71 咒术整合版，需 2 级指令权限。录像取自整合版 20，保留技能音效。",
+    "usage": "进入 Epic Fight 战斗模式。持杖用滚轮选中灶·开。瞄准落点轻按 V，拉弓和松弦会自动完成。冷却 11.6 秒。",
+    "group": "战斗魔法",
+    "trait": "咒术整合版",
+    "keywords": "V71 咒术 灶开 火弓 火箭 火柱",
+    "videos": [
+      {
+        "key": "furnace-arc71",
+        "seconds": 25.75,
+        "fps": 60,
+        "audio": true,
+        "angle": "焰弓与火柱",
+        "tip": "留意离弦时向外翻卷的火焰，随后看火柱从边缘向中心收束。命中时有强光。"
+      }
+    ]
   }
 ];

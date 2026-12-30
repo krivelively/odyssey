@@ -146,7 +146,7 @@ function render(){
  if(['low','high'].includes(sort.value))filtered.sort((a,b)=>(sort.value==='low'?1:-1)*(a.mp-b.mp));
  $('heading').textContent=shelf?'我的收藏':'魔法图鉴';
  $('english').textContent=shelf?'MY COLLECTION':'SPELL COMPENDIUM';
- $('summary').innerHTML=(shelf?'已收藏 ':'收录 ')+'<strong>'+src.length+'</strong> 种魔法 <span class="diamond"></span> V67 · 720p 实机演示';
+ $('summary').innerHTML=(shelf?'已收藏 ':'收录 ')+'<strong>'+src.length+'</strong> 种魔法 <span class="diamond"></span> 720p 实机演示';
  $('random').disabled=!filtered.length;
  gallery.replaceChildren(...filtered.map(card));
  $('result').hidden=!(group||hasQuery);

@@ -34,6 +34,10 @@ export const resonance = combinations.map(([key, title]) => {
   return [clip.angle, title, clip.tip, key, owner.id];
 });
 
+export const arcanaSpells = spells.filter(s => s.trait === '咒术整合版').map(s => [
+  s.name, 'V71 · 咒术', '整合版 · 2 级指令权限', s.cost, s.usage.match(/冷却 ([\d.]+ 秒)/)[1], s.summary
+]);
+
 export const previewSpells = spells.filter(s => s.group === '元素试演').map(s => [
   s.name, s.group, '需指令权限', s.cost, '—', s.summary
 ]);

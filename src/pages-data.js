@@ -1,4 +1,4 @@
-import {latestSpells, resonance, fieldSpells, previewSpells} from './grimoire.js';
+import {latestSpells, resonance, fieldSpells, previewSpells, arcanaSpells} from './grimoire.js';
 
 // The order here also controls chapter navigation and search.
 // Each row in a table follows the column order. Keep empty until the text is approved.
@@ -48,7 +48,8 @@ const chapters = [
         ["分身魔法","远行 · 探索","远行手记 · 第 3 章；1 关","22 MP","16 秒","召出带魔力的分身吸引敌人，维持约 12 秒，受击会破碎。"],
         ["结界魔法","远行 · 防御","远行手记 · 第 4 章；1 关","36 MP","30 秒","站稳后展开四座金色界桩，持续 25 秒，阻碍怪物和魔族进入。"],
         ...fieldSpells,
-        ...previewSpells
+        ...previewSpells,
+        ...arcanaSpells
       ]),
       table('resonance','魔法共鸣','crystal',['连携法术','效果','操作顺序'],'',resonance),
       table('controls','法术轮盘','scroll',['操作','默认按键','施法指南'],'',[
@@ -64,7 +65,7 @@ const chapters = [
         ['让水泡多困住一个敌人','浮游泡 · 一阶与三阶','浮游泡每升一阶多一颗，五阶最多五颗，始终消耗 9 MP。用普攻打出其中一颗，或换成满弦，一次带走最多三颗。','rank-67'],
         ['用好重复魔导书','拆解与理论折抵','进入「重复书」，拆解可得魔纹残页。也可以用同名书折抵本阶 40% 的实证，同组其他书折抵 20%。每阶最多折抵 40%，最后一本已读书会保留。','digits-67']
       ]),
-      table('mechanics','机制详解','crystal',['机制名称','触发条件','生效规则','关联魔法','限制与应对'],'尚未收录机制',[        ["版本与定位","Minecraft 1.21.1","葬送的魔法 Asterweave V67 以魔导书研习为核心，涵盖法杖战斗、女神祈祷、生活与探索","51 项可研习魔法、5 项元素试演","NeoForge 21.1.268 / Java 21 / Epic Fight 21.17.3.1；WoM 2.0.178 与 AsterFX 0.7.1 可选"],
+      table('mechanics','机制详解','crystal',['机制名称','触发条件','生效规则','关联魔法','限制与应对'],'尚未收录机制',[        ["版本与定位","Minecraft 1.21.1","葬送的魔法 Asterweave V67 以魔导书研习为核心，涵盖法杖战斗、女神祈祷、生活与探索","51 项可研习魔法、5 项元素试演。图鉴另收录 V71 咒术整合版的 3 招","NeoForge 21.1.268 / Java 21 / Epic Fight 21.17.3.1；WoM 2.0.178 与 AsterFX 0.7.1 可选"],
         ["系别与法术轮盘","战斗模式下持杖","滚轮选择 V 键法术。按住反引号滚动可切换普攻和蓄力的系别。按住反引号再按 E 整理轮盘。","弑魔、火、雷、冰、水","按住 Alt 滚动切换物品。选择系别不改变 V 键法术。"],
         ["元素蓄力","选定火、雷或冰系，按住左键","蓄力至少 0.15 秒后松开，短蓄 12 MP。满 1.2 秒后松开，满蓄 24 MP。","爆燃、跳电、霜爆","主动技能需单独研习，强化近战期间无法切换系别。"],
         ["葬送者 · 星杖","战斗模式持星杖","默认普攻五段远程弑魔飞弹（4/5/6/7/8 MP）；冲刺或空中攻击 6 MP。左键蓄力释放星落，短蓄 12、满蓄 24 MP","弑魔魔法、星落","普攻与蓄力跟随系别，V 键技能可独立选择"],
